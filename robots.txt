@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knj6030-gif.github.io/sitemap.xml
