@@ -79,7 +79,7 @@
   "size": "S",
   "offers": {
     "@type": "Offer",
-    "url": "https://knj6030-gif.github.io/#stock",
+    "url": "https://smartstore.naver.com/leechungbike/products/13957233010",
     "price": "8490000",
     "priceCurrency": "KRW",
     "availability": "https://schema.org/InStock",
@@ -114,7 +114,7 @@
   "size": "M",
   "offers": {
     "@type": "Offer",
-    "url": "https://knj6030-gif.github.io/#stock",
+    "url": "https://smartstore.naver.com/leechungbike/products/13957267424",
     "price": "2690000",
     "priceCurrency": "KRW",
     "availability": "https://schema.org/InStock",
@@ -1424,6 +1424,7 @@
         ],
         ctas: [
           { label: '스마트스토어에서 구매', href: 'https://smartstore.naver.com/leechungbike/products/13957233010', style: 'primary', id: 'buy' },
+          { label: '전화로 문의', href: TEL_HREF, style: 'line' },
           { label: '매장에서 보기', href: MAP, style: 'line' }
         ],
         note: '매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다. 네이버 스마트스토어에서 바로 주문하거나, 매장에 전화·방문해 문의하실 수 있습니다.'
@@ -1451,10 +1452,11 @@
           ['타이어', '자이언트 Crosscut Grip 1 · 700x45c · 튜브리스']
         ],
         ctas: [
-          { label: '전화로 구매 문의', href: TEL_HREF, style: 'primary', id: 'buy-revolt' },
+          { label: '스마트스토어에서 구매', href: 'https://smartstore.naver.com/leechungbike/products/13957267424', style: 'primary', id: 'buy-revolt' },
+          { label: '전화로 문의', href: TEL_HREF, style: 'line' },
           { label: '매장에서 보기', href: MAP, style: 'line' }
         ],
-        note: '스마트스토어 등록 전이라 지금은 전화로 재고와 예약을 받습니다. 매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다.'
+        note: '네이버 스마트스토어에서 바로 주문하거나, 매장에 전화·방문해 문의하실 수 있습니다. 매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다.'
       }
     ];
 
@@ -1489,7 +1491,7 @@
       var ctas = '';
       for (var k = 0; k < p.ctas.length; k++) {
         var a = p.ctas[k];
-        var ext = a.href.indexOf('tel:') === 0 ? '' : ' target="_blank" rel="noopener"';
+        var ext = a.href.indexOf('tel:') === 0 ? '' : ' target="_blank" rel="noopener noreferrer"';
         ctas += '<a class="btn ' + (a.style === 'primary' ? 'btn--primary' : 'btn--line') + '"' +
                 (a.id ? ' id="' + a.id + '"' : '') + ' href="' + a.href + '"' + ext + '>' + a.label + '</a>';
       }
