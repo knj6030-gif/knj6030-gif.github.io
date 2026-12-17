@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="naver-site-verification" content="e2ed85bf97039fdd7afd58e3e9013ee6ca28229e" />
 <title>고덕바이크</title>
-<meta name="description" content="경기 평택 고덕신도시, 자이언트(GIANT)·Liv 공식 스토어 고덕바이크. A/S 정비, 피팅 프로그램, 여성용 자전거, CADEX 컴포넌트. 경기도 평택시 고덕여염6길 90 · 010-7582-5079">
+<meta name="description" content="경기 평택 고덕신도시, 자이언트(GIANT)·Liv·CADEX 공식 스토어 고덕바이크. A/S 정비, 피팅 프로그램, 여성용 자전거, CADEX 컴포넌트. 경기도 평택시 고덕여염6길 90 · 010-7582-5079">
 <meta name="theme-color" content="#0a2540" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="고덕바이크 · GIANT · Liv 공식 스토어">
-<meta property="og:description" content="평택 고덕신도시의 자이언트 공식 스토어. 자전거 구매부터 정비·피팅까지 매장에서 직접 봐 드립니다.">
+<meta property="og:title" content="고덕바이크 · GIANT · Liv · CADEX 공식 스토어">
+<meta property="og:description" content="평택 고덕신도시의 GIANT·Liv·CADEX 공식 스토어. 자전거 구매부터 정비·피팅까지 매장에서 직접 봐 드립니다.">
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://knj6030-gif.github.io/">
 <meta property="og:url" content="https://knj6030-gif.github.io/">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="2027 자이언트 프로펠 어드밴스 SL 0 Red">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="고덕바이크 · GIANT · Liv 공식 스토어">
-<meta name="twitter:description" content="평택 고덕신도시의 자이언트 공식 스토어. 자전거 구매부터 정비·피팅까지 매장에서 직접 봐 드립니다.">
+<meta name="twitter:title" content="고덕바이크 · GIANT · Liv · CADEX 공식 스토어">
+<meta name="twitter:description" content="평택 고덕신도시의 GIANT·Liv·CADEX 공식 스토어. 자전거 구매부터 정비·피팅까지 매장에서 직접 봐 드립니다.">
 <meta name="twitter:image" content="https://knj6030-gif.github.io/propel-sl0-2027.jpg">
 <!--
   고덕바이크 홈페이지 (단일 파일)
@@ -39,8 +39,8 @@
   "@context": "https://schema.org",
   "@type": "BikeStore",
   "name": "고덕바이크",
-  "alternateName": "고덕바이크 (GIANT · Liv 공식 스토어)",
-  "description": "평택 고덕신도시의 자이언트(GIANT)·Liv 공식 스토어. 자전거 판매, A/S 정비, 피팅 프로그램, CADEX 컴포넌트.",
+  "alternateName": "고덕바이크 (GIANT · Liv · CADEX 공식 스토어)",
+  "description": "평택 고덕신도시의 GIANT·Liv·CADEX 공식 스토어. 자전거 판매, A/S 정비, 피팅 프로그램, CADEX 컴포넌트.",
   "url": "https://knj6030-gif.github.io/",
   "image": [
     "https://knj6030-gif.github.io/store-exterior.jpg",
@@ -812,6 +812,13 @@
   }
   .eyebrow::before{content:"";width:26px;height:2px;background:currentColor;opacity:.7;border-radius:2px}
   .eyebrow--dark{color:var(--blue-link)}
+  /* 좁은 화면에서 브랜드 표기가 두 줄로 깨지지 않게 글자를 줄이고, 상단 태그는 짧게 줄인다 */
+  @media (max-width:430px){
+    .topbar .brand__tag{font-size:9px;letter-spacing:.08em}
+    .topbar .brand__tag .bt-store{display:none}
+    .hero .eyebrow{font-size:11.5px;letter-spacing:.14em}
+    .hero .eyebrow::before{width:18px}
+  }
   .hero h1{
     font-family:var(--font-display);font-weight:400;
     font-size:clamp(40px,11vw,66px);line-height:1.02;letter-spacing:-.02em;
@@ -984,7 +991,8 @@
   .brandswitch .bs-who{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0;opacity:.85}
   .brandswitch button[data-brand="liv"] .bs-logo{font-style:italic}
   .brandswitch button[data-brand="kids"] .bs-logo,
-  .brandswitch button[data-brand="gear"] .bs-logo{font-family:var(--font-body);font-size:15.5px;letter-spacing:-.01em}
+  .brandswitch button[data-brand="gear"] .bs-logo,
+  .brandswitch button[data-brand="all"] .bs-logo{font-family:var(--font-body);font-size:15.5px;letter-spacing:-.01em}
   .brandswitch button:hover{color:var(--ink-2)}
   .brandswitch button[aria-pressed="true"]{
     background:var(--surface);color:var(--tone-text);
@@ -996,12 +1004,19 @@
     .brandswitch button{padding:8px 12px 9px;font-size:15.5px;gap:5px}
     .brandswitch .bs-who{font-size:10px}
   }
-  /* 분류가 네 개가 되면서 좁은 화면에서는 두 줄(2×2)로 정렬한다 */
+  /* 다섯 개로 늘어나면서 좁은 화면에서는 버튼 글자를 줄이고 간격을 줄인다 */
+  @media (max-width:900px) and (min-width:641px){
+    .brandswitch button{padding:9px 12px 10px;font-size:15.5px;gap:5px}
+    .brandswitch .bs-who{font-size:10px}
+  }
+  /* 분류가 다섯 개가 되면서 좁은 화면에서는 두 줄로 정렬하고, 전체는 맨 위에 한 줄을 다 쓴다 */
   @media (max-width:640px){
     .brandswitch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px;padding:4px;border-radius:20px}
     .brandswitch button{justify-content:center;border-radius:14px}
+    .brandswitch button[data-brand="all"]{grid-column:1 / -1}
     .brandswitch button[data-brand="kids"] .bs-logo,
-    .brandswitch button[data-brand="gear"] .bs-logo{font-size:14.5px}
+    .brandswitch button[data-brand="gear"] .bs-logo,
+    .brandswitch button[data-brand="all"] .bs-logo{font-size:14.5px}
   }
   .shop__hint{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
 
@@ -1382,7 +1397,7 @@
       </svg>
       <span class="brand__text">
         <span class="brand__name">고덕바이크</span>
-        <span class="brand__tag">GIANT · LIV OFFICIAL STORE</span>
+        <span class="brand__tag">GIANT · LIV · CADEX<span class="bt-store"> OFFICIAL STORE</span></span>
       </span>
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
@@ -1409,7 +1424,7 @@
     </figure>
     <div class="hero__body">
       <div class="wrap">
-        <p class="eyebrow">GIANT · LIV Official Store</p>
+        <p class="eyebrow">GIANT · LIV · CADEX Official Store</p>
         <h1>고덕바이크</h1>
         <p class="hero__sub">평택 고덕신도시의 자이언트 공식 스토어.<br>자전거 선택부터 정비, 피팅까지 매장에서 직접 봐 드립니다.</p>
         <p class="live" id="live" aria-live="polite">
@@ -1447,12 +1462,13 @@
       <div class="sec-head reveal">
         <p class="eyebrow eyebrow--dark">In Stock</p>
         <h2>매장에 있는 자전거와 용품</h2>
-        <p>GIANT·Liv의 로드·그래블 라인업에 GIANT 하이브리드(롬·이스케이프), MTB(타론 29)와 아동용 자전거, 용부품을 더했습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업과 용품은 매장 재고로 안내해 드립니다.</p>
+        <p>GIANT·Liv의 로드·그래블 라인업에 GIANT 하이브리드(롬·이스케이프), MTB(타론 29)와 아동용 자전거, 용부품을 더했습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업과 용품은 매장 재고로 안내해 드립니다. 위의 <b>전체</b>를 누르면 온라인에 올린 자전거 전부를 이름 가나다순으로 한 번에 보실 수 있습니다.</p>
       </div>
 
       <div class="shop sec-body" id="shop" data-brand="giant">
         <div class="shop__bar">
           <div class="brandswitch" id="brand-switch" role="group" aria-label="분류 선택">
+            <button type="button" data-brand="all" aria-pressed="false"><span class="bs-logo">전체</span><span class="bs-who">모든 자전거</span></button>
             <button type="button" data-brand="giant" aria-pressed="true"><span class="bs-logo">GIANT</span><span class="bs-who">남성 · 공용</span></button>
             <button type="button" data-brand="liv" aria-pressed="false"><span class="bs-logo">Liv</span><span class="bs-who">여성 전용</span></button>
             <button type="button" data-brand="kids" aria-pressed="false"><span class="bs-logo">아동용</span><span class="bs-who">키즈</span></button>
@@ -1461,7 +1477,7 @@
           <p class="shop__hint" id="shop-hint"></p>
         </div>
 
-        <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 (GIANT는 + 하이브리드 · MTB) -->
+        <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 (GIANT는 + 하이브리드 · MTB) · 전체 모드에서는 숨김 -->
         <div class="cattabs" id="cat-tabs" role="group" aria-label="카테고리 필터"></div>
 
         <!-- 분류 카드: GIANT는 여섯 가지(하이브리드·MTB 포함), Liv는 네 가지, 아동용·용부품은 각 세 가지 분류 (눌러서 바로 필터) -->
@@ -1820,7 +1836,7 @@
     <div class="foot__top">
       <div class="foot__brand">
         <p class="brand__name">고덕바이크</p>
-        <p class="brand__tag">GIANT · LIV OFFICIAL STORE</p>
+        <p class="brand__tag">GIANT · LIV · CADEX OFFICIAL STORE</p>
       </div>
       <dl>
         <div><dt>주소</dt><dd>경기도 평택시 고덕여염6길 90 (트윈빌더엔 1층 101호)</dd></div>
@@ -1956,11 +1972,15 @@
     var MAP = 'https://place.map.kakao.com/1691863619';
 
     var BRANDS = [
+      { id: 'all', label: '전체' },
       { id: 'giant', label: 'GIANT' },
       { id: 'liv', label: 'Liv' },
       { id: 'kids', label: '아동용' },
       { id: 'gear', label: '용부품' }
     ];
+
+    /* '전체' 보기에 모으는 완성차 브랜드 — 용부품은 자전거가 아니라 제외한다 */
+    var BIKE_ONLY = { giant: 1, liv: 1, kids: 1 };
 
     /* 아동용 자전거 — 키와 연령에 맞춘 세 가지 분류 */
     var KIDS_CATS = [
@@ -2520,6 +2540,7 @@
       return BRANDS[0];
     }
     function catsFor(brand) {
+      if (brand === 'all') return [];
       if (brand === 'kids') return KIDS_CATS;
       if (brand === 'gear') return GEAR_CATS;
       if (brand === 'giant') return GIANT_CATS;
@@ -2533,9 +2554,19 @@
     function countOf(brand, cat) {
       var n = 0;
       for (var i = 0; i < PRODUCTS.length; i++) {
-        if (PRODUCTS[i].brand === brand && (cat === 'all' || PRODUCTS[i].cat === cat)) n++;
+        var p = PRODUCTS[i];
+        if (brand === 'all') { if (BIKE_ONLY[p.brand]) n++; continue; }
+        if (p.brand === brand && (cat === 'all' || p.cat === cat)) n++;
       }
       return n;
+    }
+    /* 상품명 한글 가나다순 — 같은 이름이면 영문 모델명으로 순서를 정한다 */
+    function sortByName(list) {
+      return list.slice().sort(function (a, b) {
+        var d = a.name.localeCompare(b.name, 'ko');
+        if (d) return d;
+        return (a.en || '').localeCompare(b.en || '', 'en');
+      });
     }
 
     function productCard(p) {
@@ -2680,14 +2711,16 @@
         bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-brand') === state.brand ? 'true' : 'false');
       }
 
+      var allMode = state.brand === 'all';
       var info = INFO[state.brand];
       var cats = catsFor(state.brand);
       var unit = info ? info.unit : '대';
       var total = countOf(state.brand, 'all');
 
-      /* GIANT·Liv만 상단 카테고리 필터 탭을 쓰고, 아동용·용부품은 분류 카드만 보여 준다 */
+      /* '전체'는 모든 완성차를 바로 가나다순으로 펼치고, 카테고리 탭·분류 카드는 접는다.
+         GIANT·Liv만 상단 카테고리 필터 탭을 쓰고, 아동용·용부품은 분류 카드만 보여 준다 */
       var tabsEl = document.getElementById('cat-tabs');
-      tabsEl.style.display = info ? 'none' : '';
+      tabsEl.style.display = (info || allMode) ? 'none' : '';
       if (info) {
         tabsEl.innerHTML = '';
       } else {
@@ -2698,6 +2731,7 @@
       }
 
       var gridEl = document.getElementById('cat-grid');
+      gridEl.style.display = allMode ? 'none' : '';
       gridEl.className = 'catgrid' + (info && cats.length === 3 ? ' catgrid--3' : '') +
         (!info && cats.length === 5 ? ' catgrid--5' : '') +
         (!info && cats.length === 6 ? ' catgrid--6' : '');
@@ -2714,19 +2748,29 @@
       }
       gridEl.innerHTML = gh;
 
-      var out = '', shown = 0;
-      for (var m = 0; m < PRODUCTS.length; m++) {
+      var list = [], m;
+      for (m = 0; m < PRODUCTS.length; m++) {
         var p = PRODUCTS[m];
-        if (p.brand !== state.brand) continue;
+        if (allMode ? !BIKE_ONLY[p.brand] : p.brand !== state.brand) continue;
         if (state.cat !== 'all' && p.cat !== state.cat) continue;
-        out += productCard(p);
-        shown++;
+        list.push(p);
       }
-      document.getElementById('stock-list').innerHTML = out;
-      document.getElementById('stock-empty').innerHTML = shown ? '' : emptyHTML(state.brand, state.cat);
+      /* 전체 보기·각 브랜드의 전체 탭은 상품명 가나다순으로 보여 준다 */
+      if (state.cat === 'all') list = sortByName(list);
 
-      document.getElementById('shop-hint').textContent =
-        brandById(state.brand).label + ' · ' + (total ? '온라인 등록 ' + total + unit : '온라인 등록 준비 중');
+      var out = '';
+      for (m = 0; m < list.length; m++) out += productCard(list[m]);
+      var shown = list.length;
+
+      document.getElementById('stock-list').innerHTML = out;
+      document.getElementById('stock-empty').innerHTML = shown ? '' :
+        (allMode
+          ? '<p class="empty__notice">온라인에 등록된 자전거가 아직 없습니다 · 매장 재고 및 사이즈 문의(<a href="' + TEL_HREF + '">' + TEL_TEXT + '</a>)</p>'
+          : emptyHTML(state.brand, state.cat));
+
+      document.getElementById('shop-hint').textContent = allMode
+        ? '전체 · 온라인 등록 ' + total + unit + ' · 이름 가나다순'
+        : brandById(state.brand).label + ' · ' + (total ? '온라인 등록 ' + total + unit : '온라인 등록 준비 중');
     }
 
     shopEl.addEventListener('click', function (e) {
@@ -2750,8 +2794,10 @@
       var cat = el.getAttribute('data-cat');
       if (brand) {
         state.brand = brand;
+        /* '전체'는 모든 자전거를 한 번에 보여 주는 화면이라 카테고리를 초기화한다 */
+        if (brand === 'all') state.cat = 'all';
         /* 새 분류에 없는 카테고리는 전체로 되돌린다 (GIANT·Liv 끼리는 같은 카테고리 유지) */
-        if (state.cat !== 'all' && !catById(brand, state.cat)) state.cat = 'all';
+        else if (state.cat !== 'all' && !catById(brand, state.cat)) state.cat = 'all';
       }
       if (cat) {
         /* 아동용·용부품은 탭이 없으므로 같은 카드를 다시 누르면 전체로 돌아온다 */
