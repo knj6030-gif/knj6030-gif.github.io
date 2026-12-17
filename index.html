@@ -45,6 +45,7 @@
   "image": [
     "https://knj6030-gif.github.io/store-exterior.jpg",
     "https://knj6030-gif.github.io/propel-sl0-2027.jpg",
+    "https://knj6030-gif.github.io/propel-advanced-pro-0-axs-2027.jpg",
     "https://knj6030-gif.github.io/showroom-giant.jpg",
     "https://knj6030-gif.github.io/showroom-liv.jpg"
   ],
@@ -63,6 +64,40 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "14:00", "closes": "20:00" }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "2027 자이언트 프로펠 어드밴스 PRO 0 AXS",
+  "alternateName": "2027 PROPEL ADVANCED PRO 0 AXS",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 프로펠 어드밴스 PRO 0 AXS 완성차. 스램 포스 AXS E1 전동 변속과 파워미터, GIANT SLR 0 50 카본 휠시스템, 케이덱스 에어로 튜브리스 700x28c 타이어. S 사이즈 1대 보유, 매장 즉시 출고.",
+  "image": ["https://knj6030-gif.github.io/propel-advanced-pro-0-axs-2027.jpg"],
+  "brand": { "@type": "Brand", "name": "GIANT" },
+  "model": "PROPEL ADVANCED PRO 0 AXS",
+  "size": "S",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://knj6030-gif.github.io/#stock",
+    "price": "8490000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "BikeStore",
+      "name": "고덕바이크",
+      "telephone": "+82-10-7582-5079",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "고덕여염6길 90",
+        "addressLocality": "평택시",
+        "addressRegion": "경기도",
+        "postalCode": "18018",
+        "addressCountry": "KR"
+      }
+    }
+  }
 }
 </script>
 <style>
@@ -171,6 +206,9 @@
     .topbar__in{height:68px}
     .topnav{display:flex}
     .topbar .btn{margin-left:8px}
+  }
+  @media (min-width:880px) and (max-width:1060px){
+    .topnav{gap:15px;font-size:13.5px}
   }
 
   /* ── 히어로 ───────────────────────────────────────────── */
@@ -331,6 +369,54 @@
     display:block;font-family:var(--font-num);font-size:10.5px;font-weight:600;
     letter-spacing:.18em;text-transform:uppercase;color:#a8c6ec;margin-bottom:2px;
   }
+
+  /* ── 판매 상품 (매장 보유 완성차) ──────────────────────── */
+  .stock{display:grid;gap:16px}
+  .stock__item{
+    display:grid;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
+  }
+  @media (min-width:880px){ .stock__item{grid-template-columns:1.04fr 1fr} }
+  .stock__media{
+    position:relative;margin:0;padding:10px;
+    background:linear-gradient(160deg,#f8fbfe 0%,#e7eef7 100%);
+    display:grid;place-items:center;
+  }
+  @media (prefers-color-scheme:dark){ .stock__media{background:linear-gradient(160deg,#132235 0%,#0a1725 100%)} }
+  .stock__media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+  .stock__flag{
+    position:absolute;left:14px;top:14px;z-index:2;
+    font-family:var(--font-num);font-size:11.5px;font-weight:700;letter-spacing:.16em;line-height:1;
+    color:#fff;background:var(--blue);border-radius:6px;padding:7px 10px;
+    box-shadow:0 8px 20px -12px rgba(0,61,165,.9);
+  }
+  .stock__body{display:flex;flex-direction:column;padding:24px 22px 26px}
+  @media (min-width:880px){ .stock__body{padding:34px 34px 36px} }
+  .stock__brand{font-family:var(--font-num);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .stock__name{font-family:var(--font-display);font-weight:400;font-size:clamp(23px,4.8vw,31px);line-height:1.24;letter-spacing:-.01em;margin-top:8px;text-wrap:balance}
+  .stock__en{margin-top:5px;font-family:var(--font-num);font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .stock__desc{margin-top:13px;font-size:14.5px;line-height:1.68;color:var(--muted)}
+  .stock__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 11px;margin-top:19px;padding-top:18px;border-top:1px solid var(--line)}
+  .stock__price strong{
+    font-family:var(--font-num);font-weight:700;font-size:clamp(31px,7.4vw,40px);line-height:1;
+    letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .stock__price span{font-size:12.5px;color:var(--muted)}
+  .stock__chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+  .stock__chips li{
+    font-size:12.5px;font-weight:700;line-height:1.3;color:var(--ink-2);
+    background:var(--surface-2);border-radius:999px;padding:6px 12px;
+  }
+  .stock__chips li.is-key{background:rgba(0,61,165,.1);color:var(--blue-link)}
+  @media (prefers-color-scheme:dark){ .stock__chips li.is-key{background:rgba(127,176,255,.14)} }
+  .stock__specs{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+  .stock__specs div{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .stock__specs div:last-child{border-bottom:0;padding-bottom:0}
+  .stock__specs dt{font-family:var(--font-num);font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+  .stock__specs dd{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .stock__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stock__cta .btn{flex:1 1 160px}
+  .stock__note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--muted)}
 
   /* ── 공식몰 패널 ──────────────────────────────────────── */
   .official{
@@ -548,6 +634,7 @@
       </span>
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#stock">판매</a>
       <a href="#service">서비스</a>
       <a href="#showroom">매장</a>
       <a href="#youtube">유튜브</a>
@@ -602,8 +689,65 @@
     </div>
   </div>
 
+  <!-- 판매 상품 (매장 보유 완성차) -->
+  <section class="section" id="stock">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow eyebrow--dark">In Stock</p>
+        <h2>매장에 있는 완성차</h2>
+        <p>지금 매장에 들어와 바로 출고할 수 있는 차만 올립니다. 실물을 직접 보고, 올라타 보고, 사이즈 상담까지 받고 정하세요.</p>
+      </div>
+
+      <ul class="stock sec-body">
+        <li class="stock__item reveal">
+          <figure class="stock__media">
+            <span class="stock__flag">2027 NEW</span>
+            <img src="propel-advanced-pro-0-axs-2027.jpg" width="1600" height="1200"
+                 alt="2027 자이언트 프로펠 어드밴스 PRO 0 AXS 완성차. 검정 카본 프레임에 50mm 카본 휠이 달린 에어로 로드바이크가 매장 전시대에 서 있다"
+                 loading="lazy" decoding="async">
+          </figure>
+          <div class="stock__body">
+            <p class="stock__brand">GIANT · Aero Road</p>
+            <h3 class="stock__name">프로펠 어드밴스 PRO 0 AXS</h3>
+            <p class="stock__en">2027 PROPEL ADVANCED PRO 0 AXS</p>
+            <p class="stock__desc">바람을 가장 크게 줄인 자이언트의 에어로 로드. 스램 포스 AXS E1 전동 변속과 파워미터, 50mm 카본 휠이 기본으로 붙어 나오는 상급 사양입니다.</p>
+
+            <p class="stock__price">
+              <strong>₩8,490,000</strong>
+              <span>부가세 포함 · 매장 수령 기준</span>
+            </p>
+
+            <ul class="stock__chips">
+              <li class="is-key">S 사이즈 1대</li>
+              <li>매장 즉시 출고</li>
+              <li>기본 포지션 세팅</li>
+              <li>피팅 상담 가능</li>
+            </ul>
+
+            <dl class="stock__specs">
+              <div><dt>프레임</dt><dd>Advanced-grade Composite · 12x142mm thru-axle(1.0 thread pitch) · UDH 호환 · 디스크</dd></div>
+              <div><dt>구동계</dt><dd>스램 포스 AXS E1 (전동 무선 변속)</dd></div>
+              <div><dt>크랭크</dt><dd>스램 포스 AXS E1 35/48T · 파워미터</dd></div>
+              <div><dt>카세트</dt><dd>스램 라이벌 12단 · 10x33T</dd></div>
+              <div><dt>휠셋</dt><dd>GIANT SLR 0 50 카본 휠시스템</dd></div>
+              <div><dt>타이어</dt><dd>케이덱스 에어로 튜브리스 · 700x28c</dd></div>
+            </dl>
+
+            <!-- 네이버 스마트스토어에 이 상품이 올라가면, 아래 첫 버튼의 href와 문구만 바꾸면 됩니다. -->
+            <div class="stock__cta">
+              <a class="btn btn--primary" id="buy" href="tel:01075825079">전화로 구매 문의</a>
+              <a class="btn btn--line" href="https://place.map.kakao.com/1691863619" target="_blank" rel="noopener">매장에서 보기</a>
+            </div>
+            <p class="stock__note">매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다. 온라인 주문은 준비 중이며, 그전까지는 전화·방문으로 문의해 주세요.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="note">보유 재고와 사이즈는 수시로 바뀝니다. 찾으시는 모델이 없으면 매장으로 문의해 주세요.</p>
+    </div>
+  </section>
+
   <!-- 서비스 -->
-  <section class="section" id="service">
+  <section class="section" id="service" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow eyebrow--dark">Service</p>
