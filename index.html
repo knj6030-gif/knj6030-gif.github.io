@@ -415,9 +415,19 @@
     --tone:#5b2d8e;--tone-ink:#fff;--tone-text:#5b2d8e;
     --tone-soft:rgba(91,45,142,.09);--tone-line:rgba(91,45,142,.32);
   }
+  .shop[data-brand="kids"]{
+    --tone:#c2410c;--tone-ink:#fff;--tone-text:#c2410c;
+    --tone-soft:rgba(194,65,12,.09);--tone-line:rgba(194,65,12,.32);
+  }
+  .shop[data-brand="gear"]{
+    --tone:#475569;--tone-ink:#fff;--tone-text:#334155;
+    --tone-soft:rgba(71,85,105,.09);--tone-line:rgba(71,85,105,.32);
+  }
   @media (prefers-color-scheme:dark){
     .shop{--tone:#2f6fe0;--tone-ink:#fff;--tone-text:#8fb8ff;--tone-soft:rgba(127,176,255,.13);--tone-line:rgba(127,176,255,.34)}
     .shop[data-brand="liv"]{--tone:#7447b3;--tone-ink:#fff;--tone-text:#cbaaff;--tone-soft:rgba(203,170,255,.13);--tone-line:rgba(203,170,255,.34)}
+    .shop[data-brand="kids"]{--tone:#f76707;--tone-ink:#fff;--tone-text:#fdba74;--tone-soft:rgba(247,103,7,.14);--tone-line:rgba(247,103,7,.36)}
+    .shop[data-brand="gear"]{--tone:#64748b;--tone-ink:#fff;--tone-text:#cbd5e1;--tone-soft:rgba(148,163,184,.14);--tone-line:rgba(148,163,184,.36)}
   }
 
   .shop__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
@@ -433,6 +443,8 @@
   }
   .brandswitch .bs-who{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0;opacity:.85}
   .brandswitch button[data-brand="liv"] .bs-logo{font-style:italic}
+  .brandswitch button[data-brand="kids"] .bs-logo,
+  .brandswitch button[data-brand="gear"] .bs-logo{font-family:var(--font-body);font-size:15.5px;letter-spacing:-.01em}
   .brandswitch button:hover{color:var(--ink-2)}
   .brandswitch button[aria-pressed="true"]{
     background:var(--surface);color:var(--tone-text);
@@ -443,6 +455,13 @@
     .brandswitch{gap:3px;padding:3px}
     .brandswitch button{padding:8px 12px 9px;font-size:15.5px;gap:5px}
     .brandswitch .bs-who{font-size:10px}
+  }
+  /* 분류가 네 개가 되면서 좁은 화면에서는 두 줄(2×2)로 정렬한다 */
+  @media (max-width:640px){
+    .brandswitch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px;padding:4px;border-radius:20px}
+    .brandswitch button{justify-content:center;border-radius:14px}
+    .brandswitch button[data-brand="kids"] .bs-logo,
+    .brandswitch button[data-brand="gear"] .bs-logo{font-size:14.5px}
   }
   .shop__hint{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
 
@@ -469,6 +488,9 @@
 
   .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   @media (min-width:880px){ .catgrid{grid-template-columns:repeat(4,1fr);gap:12px} }
+  /* 아동용·용부품은 분류가 세 개라 좁은 화면에서는 한 줄에 하나씩 */
+  .catgrid--3{grid-template-columns:1fr}
+  @media (min-width:880px){ .catgrid--3{grid-template-columns:repeat(3,1fr)} }
   .cat{
     position:relative;display:flex;flex-direction:column;text-align:left;
     appearance:none;cursor:pointer;overflow:hidden;
@@ -870,23 +892,25 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow eyebrow--dark">In Stock</p>
-        <h2>매장에 있는 완성차</h2>
-        <p>GIANT과 Liv, 네 가지 라인업으로 나눠 봤습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업은 매장 재고로 안내해 드립니다.</p>
+        <h2>매장에 있는 자전거와 용품</h2>
+        <p>GIANT과 Liv의 로드·그래블 네 가지 라인업에 아동용 자전거와 용부품을 더했습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업과 용품은 매장 재고로 안내해 드립니다.</p>
       </div>
 
       <div class="shop sec-body" id="shop" data-brand="giant">
         <div class="shop__bar">
-          <div class="brandswitch" id="brand-switch" role="group" aria-label="브랜드 선택">
+          <div class="brandswitch" id="brand-switch" role="group" aria-label="분류 선택">
             <button type="button" data-brand="giant" aria-pressed="true"><span class="bs-logo">GIANT</span><span class="bs-who">남성 · 공용</span></button>
             <button type="button" data-brand="liv" aria-pressed="false"><span class="bs-logo">Liv</span><span class="bs-who">여성 전용</span></button>
+            <button type="button" data-brand="kids" aria-pressed="false"><span class="bs-logo">아동용</span><span class="bs-who">키즈</span></button>
+            <button type="button" data-brand="gear" aria-pressed="false"><span class="bs-logo">용부품</span><span class="bs-who">기어</span></button>
           </div>
           <p class="shop__hint" id="shop-hint"></p>
         </div>
 
-        <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 -->
+        <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 (GIANT·Liv) -->
         <div class="cattabs" id="cat-tabs" role="group" aria-label="카테고리 필터"></div>
 
-        <!-- 네 가지 분류를 한눈에 보는 카드 (눌러서 바로 필터) -->
+        <!-- 분류 카드: GIANT·Liv는 네 가지 라인업, 아동용·용부품은 각 세 가지 분류 (눌러서 바로 필터) -->
         <div class="catgrid" id="cat-grid" role="group" aria-label="카테고리"></div>
 
         <!-- 선택한 분류의 상품 / 온라인 등록 준비 중 안내 -->
@@ -1361,11 +1385,13 @@
     }
   }
 
-  /* ── 판매: 브랜드 · 카테고리 분류 ──────────────────────────
-     새 자전거를 추가할 때는 아래 PRODUCTS 배열에 한 덩어리만 넣으면 됩니다.
-       brand: 'giant' | 'liv'
-       cat  : 'aero' | 'allround' | 'endurance' | 'gravel'
-     브랜드 탭·카테고리 탭·개수 표시·준비 중 안내가 모두 자동으로 맞춰집니다. */
+  /* ── 판매: 분류 · 카테고리별 매장 보유 완성차·용품 ────────
+     새 자전거·용품을 추가할 때는 아래 PRODUCTS 배열에 한 덩어리만 넣으면 됩니다.
+       brand: 'giant' | 'liv' | 'kids' | 'gear'
+       cat  : giant·liv → 'aero' | 'allround' | 'endurance' | 'gravel'
+              kids      → 'balance' | 'kids16' | 'junior'
+              gear      → 'apparel' | 'components' | 'accessory'
+     분류 탭·카테고리 카드·개수 표시·준비 중 안내가 모두 자동으로 맞춰집니다. */
   (function () {
     var shopEl = document.getElementById('shop');
     if (!shopEl) return;
@@ -1376,8 +1402,46 @@
 
     var BRANDS = [
       { id: 'giant', label: 'GIANT' },
-      { id: 'liv', label: 'Liv' }
+      { id: 'liv', label: 'Liv' },
+      { id: 'kids', label: '아동용' },
+      { id: 'gear', label: '용부품' }
     ];
+
+    /* 아동용 자전거 — 키와 연령에 맞춘 세 가지 분류 */
+    var KIDS_CATS = [
+      { id: 'balance', no: '01', name: '밸런스바이크', short: '밸런스바이크', en: 'Balance Bike', line: 'Pre', fit: '2~4세 · 페달 없이 균형부터', desc: '페달 없이 발로 땅을 밀며 균형 감각을 먼저 익히는 첫 자전거입니다. 안장 높이를 아이 키에 맞춰 조절할 수 있습니다.' },
+      { id: 'kids16', no: '02', name: '16 · 20인치 키즈', short: '16·20인치', en: 'Kids 16" · 20"', line: 'Animator · Adore', fit: '5~8세 무렵 · 보조바퀴에서 두 바퀴로', desc: '보조바퀴를 떼고 두 바퀴에 적응하는 단계의 라인업입니다. 아이가 발을 땅에 짚을 수 있는 낮은 프레임과 안장이 특징입니다.' },
+      { id: 'junior', no: '03', name: '24인치 주니어', short: '24인치 주니어', en: 'Junior 24"', line: 'ARX · XTC Jr · Enchant', fit: '8~12세 무렵 · 성인용에 가까운 주니어 사이즈', desc: '초등 고학년에서 중학생까지 타는 주니어 라인업입니다. 통학은 물론 가벼운 트레일까지 두루 탈 수 있는 알루미늄 프레임입니다.' }
+    ];
+
+    /* 용부품(기어) — 헬멧·컴포넌트·액세서리 세 가지 분류 */
+    var GEAR_CATS = [
+      { id: 'apparel', no: '01', name: '헬멧 · 슈즈 · 라이딩 기어', short: '라이딩 기어', en: 'Riding Gear', line: 'GIANT · Liv', desc: '머리 모양과 발볼에 맞는 헬멧·슈즈부터 계절에 맞는 저지와 장갑까지, 매장에서 직접 써 보고 고르실 수 있습니다.' },
+      { id: 'components', no: '02', name: 'CADEX · GIANT 휠셋 · 컴포넌트', short: '휠셋 · 컴포넌트', en: 'Wheels & Components', line: 'CADEX · GIANT', desc: 'CADEX와 GIANT의 카본·알루미늄 휠셋, 핸들바·스템·안장 같은 공식 컴포넌트를 취급합니다. 내 자전거에 맞는 규격과 장착 여부를 함께 확인해 드립니다.' },
+      { id: 'accessory', no: '03', name: '라이트 · 자물쇠 · 펌프 · 액세서리', short: '액세서리', en: 'Accessories', line: 'GIANT · Liv', desc: '야간 주행용 라이트, 자물쇠, 펌프, 물통케이지와 소모품까지 라이딩에 필요한 액세서리를 매장에서 안내해 드립니다.' }
+    ];
+
+    /* 아동용·용부품 안내 문구 */
+    var INFO = {
+      kids: {
+        cats: KIDS_CATS,
+        kicker: '아동용 · 어린이·주니어 라인업',
+        title: '어린이·주니어 라인업',
+        desc: '키와 연령에 맞춰 고르는 아동용 자전거입니다. 밸런스바이크에서 16·20인치 키즈, 24인치 주니어까지 아이의 키에 맞는 사이즈를 매장에서 함께 봐 드립니다.',
+        notice: '사이즈',
+        cta: '전화로 재고 문의',
+        unit: '대'
+      },
+      gear: {
+        cats: GEAR_CATS,
+        kicker: '용부품 · GEAR',
+        title: '자이언트 · Liv · CADEX 공식 용부품',
+        desc: '헬멧·슈즈·라이딩 기어부터 CADEX·GIANT 휠셋과 컴포넌트, 라이트·자물쇠·펌프·액세서리까지 매장에서 취급합니다. 재고와 내 자전거에 맞는 장착 여부는 전화로 문의해 주세요.',
+        notice: '장착',
+        cta: '전화로 문의',
+        unit: '종'
+      }
+    };
 
     var CATS = [
       { id: 'aero', no: '01', name: '에어로 로드바이크', short: '에어로', en: 'Aero Road' },
@@ -1471,8 +1535,14 @@
       for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i].id === id) return BRANDS[i];
       return BRANDS[0];
     }
-    function catById(id) {
-      for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+    function catsFor(brand) {
+      if (brand === 'kids') return KIDS_CATS;
+      if (brand === 'gear') return GEAR_CATS;
+      return CATS;
+    }
+    function catById(brand, id) {
+      var list = catsFor(brand);
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
       return null;
     }
     function countOf(brand, cat) {
@@ -1484,7 +1554,7 @@
     }
 
     function productCard(p) {
-      var b = brandById(p.brand), c = catById(p.cat);
+      var b = brandById(p.brand), c = catById(p.brand, p.cat) || catsFor(p.brand)[0];
       var chips = '';
       for (var i = 0; i < p.chips.length; i++) {
         chips += '<li' + (p.chips[i].key ? ' class="is-key"' : '') + '>' + p.chips[i].t + '</li>';
@@ -1532,17 +1602,55 @@
         '<span class="empty__badge">Coming soon</span>' +
       '</div>';
     }
-    function noticeHTML() {
-      return '<p class="empty__notice">현재 온라인 등록 준비 중입니다 · 매장 재고 및 예약 문의(<a href="' + TEL_HREF + '">' + TEL_TEXT + '</a>)</p>';
+    function noticeHTML(brand) {
+      var kind = INFO[brand] ? INFO[brand].notice : '예약';
+      return '<p class="empty__notice">현재 온라인 등록 준비 중입니다 · 매장 재고 및 ' + kind + ' 문의(<a href="' + TEL_HREF + '">' + TEL_TEXT + '</a>)</p>';
     }
-    function ctaHTML() {
+    function ctaHTML(brand) {
+      var label = INFO[brand] ? INFO[brand].cta : '전화로 재고 문의';
       return '<div class="empty__cta">' +
-        '<a class="btn btn--primary" href="' + TEL_HREF + '">전화로 재고 문의</a>' +
+        '<a class="btn btn--primary" href="' + TEL_HREF + '">' + label + '</a>' +
         '<a class="btn btn--line" href="' + MAP + '" target="_blank" rel="noopener">매장에서 보기</a>' +
       '</div>';
     }
 
+    /* 아동용·용부품: 분류별 안내 카드 */
+    function infoHTML(brand, cat) {
+      var b = brandById(brand), info = INFO[brand];
+      if (cat === 'all') {
+        var rows = '';
+        for (var i = 0; i < info.cats.length; i++) {
+          var c = info.cats[i], n = countOf(brand, c.id);
+          rows += '<li><span class="no">' + c.no + '</span><b>' + c.name + (c.line ? ' — ' + c.line : '') + '</b>' +
+                  '<span class="tag">' + (n ? n + info.unit + ' 보유' : '준비 중') + '</span></li>';
+        }
+        return '<div class="empty">' + asideHTML(b) +
+          '<div class="empty__body">' +
+            '<p class="empty__kicker">' + info.kicker + '</p>' +
+            '<h3 class="empty__title">' + info.title + '</h3>' +
+            '<p class="empty__desc">' + info.desc + '</p>' +
+            '<ul class="empty__lines">' + rows + '</ul>' +
+            noticeHTML(brand) + ctaHTML(brand) +
+          '</div>' +
+        '</div>';
+      }
+      var cc = catById(brand, cat);
+      var lines = '';
+      if (cc.fit) lines += '<li><span class="no">추천 연령</span><b>' + cc.fit + '</b></li>';
+      if (cc.line) lines += '<li><span class="no">' + (brand === 'gear' ? '브랜드' : '라인업') + '</span><b>' + cc.line + '</b></li>';
+      return '<div class="empty">' + asideHTML(b) +
+        '<div class="empty__body">' +
+          '<p class="empty__kicker">' + b.label + ' · ' + cc.short + '</p>' +
+          '<h3 class="empty__title">' + cc.name + '</h3>' +
+          '<p class="empty__desc">' + cc.desc + '</p>' +
+          '<ul class="empty__lines">' + lines + '</ul>' +
+          noticeHTML(brand) + ctaHTML(brand) +
+        '</div>' +
+      '</div>';
+    }
+
     function emptyHTML(brand, cat) {
+      if (INFO[brand]) return infoHTML(brand, cat);
       var b = brandById(brand);
       if (cat === 'all') {
         var rows = '';
@@ -1557,18 +1665,18 @@
             '<h3 class="empty__title">' + b.label + ' 네 가지 라인업</h3>' +
             '<p class="empty__desc">매장에는 시즌별로 들어오지만 아직 온라인에 올린 재고가 없습니다. 아래 라인업 중 찾으시는 모델을 전화로 문의하시면 입고와 예약을 도와드립니다.</p>' +
             '<ul class="empty__lines">' + rows + '</ul>' +
-            noticeHTML() + ctaHTML() +
+            noticeHTML(brand) + ctaHTML(brand) +
           '</div>' +
         '</div>';
       }
-      var cc = catById(cat), l = LINEUP[brand][cat];
+      var cc = catById(brand, cat), l = LINEUP[brand][cat];
       return '<div class="empty">' + asideHTML(b) +
         '<div class="empty__body">' +
           '<p class="empty__kicker">' + b.label + ' · ' + cc.short + '</p>' +
           '<h3 class="empty__title">' + l.model + '</h3>' +
           '<p class="empty__desc">' + l.blurb + '</p>' +
           '<ul class="empty__lines"><li><span class="no">라인업</span><b>' + l.family.join(' · ') + '</b></li></ul>' +
-          noticeHTML() + ctaHTML() +
+          noticeHTML(brand) + ctaHTML(brand) +
         '</div>' +
       '</div>';
     }
@@ -1586,23 +1694,36 @@
         bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-brand') === state.brand ? 'true' : 'false');
       }
 
+      var info = INFO[state.brand];
+      var cats = catsFor(state.brand);
+      var unit = info ? info.unit : '대';
       var total = countOf(state.brand, 'all');
-      var th = tabHTML('all', '전체', total);
-      for (var j = 0; j < CATS.length; j++) th += tabHTML(CATS[j].id, CATS[j].short, countOf(state.brand, CATS[j].id));
-      document.getElementById('cat-tabs').innerHTML = th;
 
+      /* GIANT·Liv만 상단 카테고리 필터 탭을 쓰고, 아동용·용부품은 분류 카드만 보여 준다 */
+      var tabsEl = document.getElementById('cat-tabs');
+      tabsEl.style.display = info ? 'none' : '';
+      if (info) {
+        tabsEl.innerHTML = '';
+      } else {
+        var th = tabHTML('all', '전체', total);
+        for (var j = 0; j < CATS.length; j++) th += tabHTML(CATS[j].id, CATS[j].short, countOf(state.brand, CATS[j].id));
+        tabsEl.innerHTML = th;
+      }
+
+      var gridEl = document.getElementById('cat-grid');
+      gridEl.className = 'catgrid' + (info && cats.length === 3 ? ' catgrid--3' : '');
       var gh = '';
-      for (var k = 0; k < CATS.length; k++) {
-        var c = CATS[k], n = countOf(state.brand, c.id);
+      for (var k = 0; k < cats.length; k++) {
+        var c = cats[k], n = countOf(state.brand, c.id);
         gh += '<button type="button" class="cat" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id ? 'true' : 'false') + '">' +
                 '<span class="cat__no">' + c.no + '</span>' +
                 '<span class="cat__name">' + c.name + '</span>' +
                 '<span class="cat__en">' + c.en + '</span>' +
-                '<span class="cat__line">' + LINEUP[state.brand][c.id].short + '</span>' +
-                '<span class="cat__stat' + (n ? '' : ' is-none') + '"><span class="dot"></span>' + (n ? n + '대 보유' : '준비 중') + '</span>' +
+                '<span class="cat__line">' + (info ? c.line : LINEUP[state.brand][c.id].short) + '</span>' +
+                '<span class="cat__stat' + (n ? '' : ' is-none') + '"><span class="dot"></span>' + (n ? n + unit + ' 보유' : '준비 중') + '</span>' +
               '</button>';
       }
-      document.getElementById('cat-grid').innerHTML = gh;
+      gridEl.innerHTML = gh;
 
       var out = '', shown = 0;
       for (var m = 0; m < PRODUCTS.length; m++) {
@@ -1616,7 +1737,7 @@
       document.getElementById('stock-empty').innerHTML = shown ? '' : emptyHTML(state.brand, state.cat);
 
       document.getElementById('shop-hint').textContent =
-        brandById(state.brand).label + ' · ' + (total ? '온라인 등록 ' + total + '대' : '온라인 등록 준비 중');
+        brandById(state.brand).label + ' · ' + (total ? '온라인 등록 ' + total + unit : '온라인 등록 준비 중');
     }
 
     shopEl.addEventListener('click', function (e) {
@@ -1638,8 +1759,16 @@
 
       var brand = el.getAttribute('data-brand');
       var cat = el.getAttribute('data-cat');
-      if (brand) state.brand = brand;
-      if (cat) state.cat = cat;
+      if (brand) {
+        state.brand = brand;
+        /* 새 분류에 없는 카테고리는 전체로 되돌린다 (GIANT·Liv 끼리는 같은 카테고리 유지) */
+        if (state.cat !== 'all' && !catById(brand, state.cat)) state.cat = 'all';
+      }
+      if (cat) {
+        /* 아동용·용부품은 탭이 없으므로 같은 카드를 다시 누르면 전체로 돌아온다 */
+        if (INFO[state.brand] && state.cat === cat) state.cat = 'all';
+        else state.cat = cat;
+      }
       render();
 
       /* 다시 그린 뒤 키보드 초점을 같은 자리에 되돌린다 */
