@@ -675,6 +675,25 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "[입고 안내] 2027 자이언트 리볼트 어드밴스 2 (REVOLT ADVANCED 2)",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크에 2027 리볼트 어드밴스 2 M 사이즈 1대가 입고되었습니다. 아스팔트와 비포장 임도·그래블을 함께 달리는 경량 카본 그래블 바이크로, 플립 칩 드롭아웃(최대 53mm 타이어 클리어런스)과 시마노 GRX RX-610 2x12단 구동계를 갖추었습니다. 소비자가 2,690,000원(부가세 포함).",
+  "image": ["https://knj6030-gif.github.io/revolt-advanced-2-2027.jpg"],
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "고덕바이크", "url": "https://knj6030-gif.github.io/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "고덕바이크",
+    "logo": { "@type": "ImageObject", "url": "https://knj6030-gif.github.io/logo-pc.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://knj6030-gif.github.io/#news" }
+}
+</script>
 <style>
   /* ── 토큰 ─────────────────────────────────────────────── */
   :root{
@@ -960,6 +979,91 @@
   .dealcard .btn--line:hover{border-color:var(--blue);color:var(--blue-link)}
   .deal__note{margin-top:18px;font-size:12.5px;line-height:1.72;color:rgba(255,255,255,.62)}
   .deal__note a{color:#ffd166;text-decoration:underline;text-underline-offset:2px}
+
+  /* ── 입고 소식 (매거진 카드 + 읽기 화면) ──────────────── */
+  .newslist{display:grid;gap:16px}
+  @media (min-width:720px){ .newslist{gap:20px} }
+  .newscard{
+    display:grid;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--shadow);cursor:pointer;
+    transition:border-color .2s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .newscard:hover{border-color:#bfd1e6;box-shadow:0 24px 48px -30px rgba(9,30,53,.55);transform:translateY(-2px)}
+  @media (prefers-reduced-motion: reduce){ .newscard:hover{transform:none} }
+  @media (min-width:720px){ .newscard{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)} }
+  .newscard__media{position:relative;margin:0;background:#fff;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+  @media (min-width:720px){ .newscard__media{aspect-ratio:auto;height:100%;min-height:258px;border-right:1px solid var(--line)} }
+  .newscard__media img{width:100%;height:100%;object-fit:contain;padding:12px}
+  .newscard__tag{
+    position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:var(--blue);color:#fff;
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(0,61,165,.9);
+  }
+  .newscard__body{display:flex;flex-direction:column;padding:20px 20px 22px;min-width:0}
+  @media (min-width:720px){ .newscard__body{padding:26px 30px 28px} }
+  .newscard__meta{display:flex;align-items:center;gap:8px;font-family:var(--font-num);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .newscard__meta .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+  .newscard__title{font-family:var(--font-display);font-weight:400;font-size:clamp(21px,3.1vw,27px);line-height:1.3;letter-spacing:-.01em;margin-top:9px;color:var(--ink);text-wrap:balance}
+  .newscard__en{margin-top:6px;font-family:var(--font-num);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .newscard__desc{margin-top:12px;font-size:14.5px;line-height:1.68;color:var(--muted)}
+  .newscard__foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:auto;padding-top:18px}
+  .newscard__price{font-family:var(--font-num);font-size:22px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+  .newscard__price .won{font-family:var(--font-body);font-size:13px;font-weight:700;margin-left:2px}
+  .newscard__more{margin-left:auto;padding:11px 16px;font-size:14px}
+  .newscard__more::after{content:" →";font-family:var(--font-body)}
+
+  .newsmodal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
+  @media (min-width:720px){ .newsmodal{padding:28px} }
+  .newsmodal[hidden]{display:none}
+  .newsmodal__backdrop{position:absolute;inset:0;background:rgba(6,20,36,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:newsFade .2s ease}
+  .newsmodal__panel{
+    position:relative;z-index:1;display:flex;flex-direction:column;width:100%;max-width:880px;
+    max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+    background:var(--surface);border-radius:20px;overflow:hidden;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.7);animation:newsIn .24s cubic-bezier(.2,.7,.3,1);
+  }
+  @media (min-width:720px){ .newsmodal__panel{border-radius:24px;max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px)} }
+  @keyframes newsFade{from{opacity:0}to{opacity:1}}
+  @keyframes newsIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .newsmodal__backdrop,.newsmodal__panel{animation:none} }
+  .newsmodal__bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+  .newsmodal__bar p{font-family:var(--font-num);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .newsmodal__close{
+    margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+    border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+    cursor:pointer;font-size:17px;line-height:1;
+  }
+  .newsmodal__close:hover{border-color:var(--blue);color:var(--blue-link)}
+  .newsmodal__scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  body.news-open{overflow:hidden}
+
+  .newsarticle{padding-bottom:30px}
+  .newsarticle__media{margin:0;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+  .newsarticle__media img{width:100%;max-height:min(56vh,500px);object-fit:contain;padding:6px}
+  .newsarticle__in{padding:24px 20px 0}
+  @media (min-width:720px){ .newsarticle__in{padding:30px 40px 0} }
+  .newsarticle__meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-family:var(--font-num);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .newsarticle__tag{padding:4px 10px;border-radius:999px;background:rgba(0,61,165,.09);color:var(--blue-link);font-family:var(--font-body);font-size:11.5px;font-weight:800;letter-spacing:0;text-transform:none}
+  .newsarticle h2{font-family:var(--font-display);font-weight:400;font-size:clamp(23px,4.6vw,34px);line-height:1.24;letter-spacing:-.015em;margin-top:12px;color:var(--ink);text-wrap:balance}
+  .newsarticle__en{margin-top:8px;font-family:var(--font-num);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .newsarticle__lead{margin-top:16px;font-size:16px;line-height:1.75;color:var(--ink-2);font-weight:600}
+  .newsarticle__facts{display:grid;gap:1px;margin-top:20px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  @media (min-width:560px){ .newsarticle__facts{grid-template-columns:repeat(3,1fr)} }
+  .newsarticle__facts li{background:var(--surface);padding:14px 16px}
+  .newsarticle__facts li span{display:block}
+  .newsarticle__fact-k{font-size:12px;font-weight:700;color:var(--muted)}
+  .newsarticle__fact-v{margin-top:4px;font-size:15px;font-weight:800;color:var(--ink);line-height:1.4}
+  .newsarticle__text{margin-top:24px;display:grid;gap:14px;font-size:15px;line-height:1.82;color:var(--ink-2)}
+  .newsarticle__text b{color:var(--ink);font-weight:800}
+  .newsarticle h3{font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.3;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink)}
+  .spectable{width:100%;margin-top:14px;border-collapse:collapse;font-size:14px}
+  .spectable th,.spectable td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  .spectable th{width:28%;font-weight:700;color:var(--ink);background:var(--surface-2);white-space:nowrap}
+  .spectable td{color:var(--ink-2)}
+  .spectable tr:last-child th,.spectable tr:last-child td{border-bottom:0}
+  .newsarticle__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .newsarticle__cta .btn{flex:1 1 160px}
+  .newsarticle__note{margin-top:14px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .newsarticle__note a{color:var(--blue-link);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
   /* ── 서비스 ───────────────────────────────────────────── */
   .services{display:grid;gap:14px}
@@ -1481,6 +1585,7 @@
     <nav class="topnav" aria-label="주요 메뉴">
       <a href="#deal">오늘의 특가</a>
       <a href="#stock">판매</a>
+      <a href="#news">입고소식</a>
       <a href="#service">서비스</a>
       <a href="#showroom">매장</a>
       <a href="#youtube">유튜브</a>
@@ -1589,6 +1694,21 @@
           <p class="empty__notice">브랜드·카테고리 분류는 스크립트로 보여 드립니다. 스크립트가 꺼져 있으면 이 화면이 보이지 않으니, 매장 보유 재고와 사이즈는 010-7582-5079로 문의해 주세요.</p>
         </noscript>
       </div>
+    </div>
+  </section>
+
+  <!-- 입고 소식 (아래 스크립트의 NEWS_POSTS 배열에 글을 한 덩어리씩 추가하면 카드와 읽기 화면이 자동으로 만들어진다) -->
+  <section class="section" id="news" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow eyebrow--dark">News &amp; Arrivals</p>
+        <h2>입고 소식</h2>
+        <p>새 자전거가 매장에 들어오면 사진과 상세 스펙을 이곳에 올립니다. 카드를 누르면 큰 사진과 함께 전체 내용을 읽으실 수 있습니다.</p>
+      </div>
+      <div class="newslist sec-body reveal" id="news-list"></div>
+      <noscript>
+        <p class="empty__notice">입고 소식은 스크립트로 보여 드립니다. 스크립트가 꺼져 있으면 보이지 않으니, 매장(<a href="tel:01075825079">010-7582-5079</a>)으로 문의해 주세요.</p>
+      </noscript>
     </div>
   </section>
 
@@ -1948,6 +2068,20 @@
     <p class="review"><a href="prompt:고덕바이크 홈페이지 시안에서 고칠 부분이 있어요.">이 시안에서 고칠 점 보내기</a></p>
   </div>
 </footer>
+
+<!-- 입고 소식 읽기 화면 (목록 카드를 누르면 열립니다) -->
+<div class="newsmodal" id="news-modal" hidden>
+  <div class="newsmodal__backdrop" data-news-close></div>
+  <div class="newsmodal__panel" id="news-modal-panel" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" tabindex="-1">
+    <div class="newsmodal__bar">
+      <p>고덕바이크 · 입고 소식</p>
+      <button class="newsmodal__close" type="button" data-news-close aria-label="입고 소식 닫기">✕</button>
+    </div>
+    <div class="newsmodal__scroll" id="news-modal-scroll">
+      <div id="news-modal-body"></div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -2983,6 +3117,198 @@
 
     render();
     renderDeals();
+  })();
+
+  /* ── 입고 소식 ───────────────────────────────────────────
+     새 글은 아래 NEWS_POSTS 배열에 한 덩어리만 추가하면 카드와 읽기 화면이 자동으로 만들어집니다.
+       id      : 구분용 짧은 이름 (중복되지 않게)
+       date    : 'YYYY-MM-DD' (최신 글이 맨 위에 옵니다)
+       tag     : 카드·본문 위에 붙는 꼬리표 (예: '입고 안내')
+       title   : 글 제목 (읽기 화면 큰 제목)
+       name    : 카드에 보이는 이름
+       en      : 영문 모델명
+       img/alt : 사진 파일 이름과 사진 설명
+       summary : 카드에 보이는 한두 줄 요약
+       price   : 카드에 보이는 가격 (쉼표 포함, '원'은 자동)
+       facts   : 읽기 화면 요약 칸 [항목, 값]
+       body    : 본문 문단 배열 (굵게는 <b>)
+       specs   : 상세 스펙 표 [항목, 값]
+       buy     : 스마트스토어 상품 주소 (없으면 구매 버튼을 그리지 않습니다) */
+  (function () {
+    var listEl = document.getElementById('news-list');
+    if (!listEl) return;
+
+    var TEL_HREF = 'tel:01075825079';
+    var TEL_TEXT = '010-7582-5079';
+    var MAP = 'https://place.map.kakao.com/1691863619';
+
+    var NEWS_POSTS = [
+      {
+        id: 'revolt-advanced-2-2027',
+        date: '2026-12-17',
+        tag: '입고 안내',
+        title: '[입고 안내] 2027 자이언트 리볼트 어드밴스 2 (REVOLT ADVANCED 2)',
+        name: '2027 자이언트 리볼트 어드밴스 2',
+        en: '2027 REVOLT ADVANCED 2',
+        img: 'revolt-advanced-2-2027.jpg',
+        alt: '2027 자이언트 리볼트 어드밴스 2 공식 스튜디오 사진. 흰 배경에 검정 카본 프레임과 갈색 사이드월 그래블 타이어(700x45c), GRX 크랭크를 단 자전거를 옆에서 본 모습',
+        summary: '아스팔트와 비포장 임도, 그래블을 한 대로 달리는 경량 카본 그래블. 플립 칩 드롭아웃으로 최대 53mm 타이어까지 들어갑니다. M 사이즈 1대 입고.',
+        price: '2,690,000',
+        facts: [
+          ['소비자가', '2,690,000원'],
+          ['보유 사이즈', 'M 사이즈 1대'],
+          ['출고', '매장 즉시 출고']
+        ],
+        body: [
+          '평택 고덕신도시 자이언트 공식 스토어 고덕바이크에 2027년형 리볼트 어드밴스 2가 들어왔습니다. 아스팔트에서는 가볍게, 비포장 임도에서는 든든하게 — 한 대로 두 가지 길을 다 달리는 카본 그래블입니다.',
+          '출퇴근길 아스팔트부터 공원 흙길, 강변 임도까지 한 대로 오가고 싶은 분께 맞는 자전거입니다. <b>Advanced-grade 카본 프레임</b>에 700x45c 그래블 타이어를 기본으로 달아, 로드보다 넓은 타이어로 거친 노면을 부드럽게 넘습니다.',
+          '리볼트의 특징은 리어 드롭아웃의 <b>플립 칩</b>입니다. 칩을 짧은 쪽에 두면 휠베이스가 짧아져 핸들링이 민첩해지고, 긴 쪽에 두면 직진 안정성이 좋아집니다. 같은 프레임에서 <b>타이어 클리어런스는 최대 53mm</b>까지 확보되어 기본 45c보다 굵은 타이어도 넣을 수 있습니다.',
+          '프레임 다운튜브 안에는 공구와 예비 튜브를 넣어 두는 <b>스토리지</b>가 있어, 짐을 줄이고 싶은 장거리 라이딩에 편합니다.',
+          '구동계는 시마노 GRX RX-610 2x12단, 리어 디레일러는 GRX RX-820입니다. 카세트는 11-36T라 오르막에서도 가벼운 기어를 남겨 두었고, 휠셋은 자이언트 P-X2 알로이, 타이어는 자이언트 Crosscut Grip 1 700x45c 튜브리스가 기본으로 달립니다.',
+          '매장에 <b>M 사이즈 1대</b>가 있어 바로 출고할 수 있습니다. 사이즈가 맞는지 궁금하시면 키와 다리 길이를 알려 주세요. 매장에서 실제로 앉아 보고 피팅 상담까지 받으신 뒤 결정하셔도 됩니다.',
+          '가격은 <b>2,690,000원(부가세 포함)</b>입니다. 스마트스토어에서 주문하시거나 매장으로 전화 주셔도 됩니다. 재고와 사이즈는 수시로 바뀌니 방문 전에 전화로 한 번 확인해 주세요.'
+        ],
+        specs: [
+          ['프레임', 'Advanced-grade Composite · 12x142mm thru-axle · 플립 칩 드롭아웃 · 다운튜브 스토리지'],
+          ['구동계', '시마노 GRX RX-610 (2x12단) / 리어 디레일러 GRX RX-820'],
+          ['카세트', '시마노 CS-HG710 12단 (11-36T)'],
+          ['휠셋', '자이언트 P-X2 알로이'],
+          ['타이어', '자이언트 Crosscut Grip 1 (700x45c 튜브리스)']
+        ],
+        buy: 'https://smartstore.naver.com/leechungbike/products/13957267424'
+      }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function dateDot(d) { return d.replace(/-/g, '.'); }
+    function dateFull(d) {
+      var p = d.split('-');
+      var names = ['일', '월', '화', '수', '목', '금', '토'];
+      var dt = new Date(d + 'T00:00:00');
+      return p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일' +
+        (isNaN(dt.getTime()) ? '' : ' (' + names[dt.getDay()] + ')');
+    }
+    function sorted() {
+      return NEWS_POSTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    }
+
+    function cardHTML(p) {
+      return '<article class="newscard" data-post="' + p.id + '">' +
+        '<figure class="newscard__media">' +
+          '<span class="newscard__tag">' + esc(p.tag || '입고 소식') + '</span>' +
+          '<img src="' + p.img + '" width="1600" height="1200" alt="' + esc(p.alt) + '" loading="lazy" decoding="async">' +
+        '</figure>' +
+        '<div class="newscard__body">' +
+          '<p class="newscard__meta"><time datetime="' + p.date + '">' + dateDot(p.date) + '</time>' +
+            '<span class="dot" aria-hidden="true"></span><span>' + esc(p.tag || '입고 소식') + '</span></p>' +
+          '<h3 class="newscard__title">' + esc(p.name) + '</h3>' +
+          '<p class="newscard__en">' + esc(p.en) + '</p>' +
+          '<p class="newscard__desc">' + esc(p.summary) + '</p>' +
+          '<div class="newscard__foot">' +
+            (p.price ? '<span class="newscard__price">' + esc(p.price) + '<span class="won">원</span></span>' : '') +
+            '<button type="button" class="btn btn--line newscard__more" data-post="' + p.id + '">자세히 보기</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function articleHTML(p) {
+      var i, facts = '', body = '', rows = '';
+      for (i = 0; i < p.facts.length; i++) {
+        facts += '<li><span class="newsarticle__fact-k">' + esc(p.facts[i][0]) + '</span>' +
+          '<span class="newsarticle__fact-v">' + esc(p.facts[i][1]) + '</span></li>';
+      }
+      for (i = 0; i < p.body.length; i++) body += '<p>' + p.body[i] + '</p>';
+      for (i = 0; i < p.specs.length; i++) {
+        rows += '<tr><th scope="row">' + esc(p.specs[i][0]) + '</th><td>' + esc(p.specs[i][1]) + '</td></tr>';
+      }
+      return '<article class="newsarticle">' +
+        '<figure class="newsarticle__media"><img src="' + p.img + '" width="1600" height="1200" alt="' + esc(p.alt) + '" decoding="async"></figure>' +
+        '<div class="newsarticle__in">' +
+          '<p class="newsarticle__meta"><time datetime="' + p.date + '">' + dateFull(p.date) + '</time>' +
+            '<span class="newsarticle__tag">' + esc(p.tag || '입고 소식') + '</span></p>' +
+          '<h2 id="news-modal-title">' + esc(p.title) + '</h2>' +
+          '<p class="newsarticle__en">' + esc(p.en) + '</p>' +
+          '<p class="newsarticle__lead">' + esc(p.summary) + '</p>' +
+          '<ul class="newsarticle__facts">' + facts + '</ul>' +
+          '<div class="newsarticle__text">' + body + '</div>' +
+          '<h3>상세 스펙</h3>' +
+          '<table class="spectable"><caption class="skip">' + esc(p.name) + ' 상세 스펙</caption><tbody>' + rows + '</tbody></table>' +
+          '<div class="newsarticle__cta">' +
+            (p.buy ? '<a class="btn btn--primary" href="' + p.buy + '" target="_blank" rel="noopener noreferrer">스마트스토어에서 구매</a>' : '') +
+            '<a class="btn btn--line" href="' + TEL_HREF + '">전화로 문의 ' + TEL_TEXT + '</a>' +
+            '<a class="btn btn--line" href="' + MAP + '" target="_blank" rel="noopener">매장 위치 보기</a>' +
+          '</div>' +
+          '<p class="newsarticle__note">표시 가격은 부가세 포함 · 매장 수령 기준입니다. 재고와 사이즈는 수시로 바뀌니 방문 전 <a href="' + TEL_HREF + '">' + TEL_TEXT + '</a>로 확인해 주세요.</p>' +
+        '</div>' +
+      '</article>';
+    }
+
+    listEl.innerHTML = (function () {
+      var list = sorted(), out = '';
+      for (var i = 0; i < list.length; i++) out += cardHTML(list[i]);
+      return out || '<p class="empty__notice">아직 등록된 입고 소식이 없습니다. 새 소식이 올라오면 이곳에 보입니다.</p>';
+    })();
+
+    /* 읽기 화면 */
+    var modal = document.getElementById('news-modal');
+    var panel = document.getElementById('news-modal-panel');
+    var scrollBox = document.getElementById('news-modal-scroll');
+    var modalBody = document.getElementById('news-modal-body');
+    var lastFocus = null;
+
+    function findPost(id) {
+      for (var i = 0; i < NEWS_POSTS.length; i++) if (NEWS_POSTS[i].id === id) return NEWS_POSTS[i];
+      return null;
+    }
+
+    function openPost(id) {
+      var p = findPost(id);
+      if (!p || !modal) return;
+      lastFocus = document.activeElement;
+      modalBody.innerHTML = articleHTML(p);
+      modal.hidden = false;
+      document.body.classList.add('news-open');
+      if (scrollBox) scrollBox.scrollTop = 0;
+      var closeBtn = modal.querySelector('.newsmodal__close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closePost() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      modalBody.innerHTML = '';
+      document.body.classList.remove('news-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    listEl.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== listEl) {
+        if (el.getAttribute && el.getAttribute('data-post')) { openPost(el.getAttribute('data-post')); return; }
+        el = el.parentNode;
+      }
+    });
+
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target.getAttribute && e.target.hasAttribute('data-news-close')) closePost();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') { closePost(); return; }
+        if (e.key === 'Tab' && panel) {
+          var f = panel.querySelectorAll('a[href], button:not([disabled])');
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+    }
   })();
 
   /* ── 등장 효과 ── */
