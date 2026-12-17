@@ -899,6 +899,68 @@
     .strip li:first-child{padding-left:0}
   }
 
+  /* ── 오늘의 이벤트 · 특별 할인 ─────────────────────── */
+  .deal{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(158deg,#061a2e 0%,#0a2540 56%,#123a63 100%);
+    padding:clamp(38px,5vw,66px) 0;
+  }
+  .deal::after{
+    content:"";position:absolute;right:-90px;top:-70px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,209,102,.22),rgba(255,209,102,0) 68%);pointer-events:none;
+  }
+  .deal__in{position:relative;z-index:1}
+  .deal__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 26px}
+  .deal .eyebrow{color:#ffd166}
+  .deal h2{
+    font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.18;
+    font-size:clamp(25px,4.4vw,38px);margin-top:7px;
+  }
+  .deal__lead{margin-top:13px;max-width:58ch;font-size:14.5px;line-height:1.72;color:rgba(255,255,255,.76)}
+  .deal__lead b{color:#ffd166;font-weight:700}
+  .deal__tag{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+    background:rgba(255,209,102,.13);border:1px solid rgba(255,209,102,.42);
+    color:#ffd166;font-size:12.5px;font-weight:700;white-space:nowrap;
+  }
+  .deal__tag .dot{width:7px;height:7px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.18)}
+  .deals{display:grid;gap:16px;margin-top:26px}
+  @media (min-width:760px){ .deals{grid-template-columns:1fr 1fr;gap:18px} }
+  .dealcard{
+    display:grid;overflow:hidden;border-radius:22px;background:#fff;color:#0b1e33;
+    box-shadow:0 26px 54px -32px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06);
+  }
+  @media (min-width:470px){ .dealcard{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)} }
+  .dealcard__media{position:relative;margin:0;background:#eef3f9;aspect-ratio:4/3}
+  @media (min-width:470px){ .dealcard__media{aspect-ratio:auto;height:100%;min-height:230px} }
+  .dealcard__media img{width:100%;height:100%;object-fit:cover}
+  .dealcard__off{
+    position:absolute;top:12px;left:12px;display:inline-flex;align-items:baseline;gap:4px;
+    padding:7px 12px 8px;border-radius:999px;background:#e8590c;color:#fff;
+    font-family:var(--font-num);font-size:20px;font-weight:700;line-height:1;letter-spacing:.01em;
+    box-shadow:0 8px 18px -8px rgba(232,89,12,.9);
+  }
+  .dealcard__off small{font-family:var(--font-body);font-size:10.5px;font-weight:800;letter-spacing:.1em}
+  .dealcard__body{display:flex;flex-direction:column;padding:20px 20px 22px}
+  @media (min-width:760px){ .dealcard__body{padding:22px 22px 24px} }
+  .dealcard__who{font-family:var(--font-num);font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6b7f95}
+  .dealcard__name{font-family:var(--font-display);font-weight:400;font-size:clamp(20px,3.2vw,25px);line-height:1.26;letter-spacing:-.01em;margin-top:7px}
+  .dealcard__en{margin-top:5px;font-family:var(--font-num);font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#6b7f95}
+  .dealcard__prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:15px;padding-top:14px;border-top:1px dashed #d6dfe9}
+  .dealcard__was{font-size:13px;color:#8b9bad;text-decoration:line-through}
+  .dealcard__now{font-family:var(--font-num);font-weight:700;font-size:clamp(26px,4.4vw,32px);line-height:1;letter-spacing:.01em}
+  .dealcard__now .won{font-size:15px;font-weight:700;margin-left:2px}
+  .dealcard__save{margin-top:9px;font-size:13px;font-weight:800;color:#c2410c}
+  .dealcard__meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .dealcard__meta li{padding:5px 9px;border-radius:7px;background:#eef3f9;color:#33465c;font-size:12px;font-weight:600}
+  .dealcard__cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+  .dealcard__cta .btn{flex:1 1 128px}
+  .dealcard__cta .btn--primary{flex:1 1 100%}
+  .dealcard .btn--line{background:#f4f7fb;color:#0b1e33;border-color:#dde5ef;box-shadow:none}
+  .dealcard .btn--line:hover{border-color:var(--blue);color:var(--blue-link)}
+  .deal__note{margin-top:18px;font-size:12.5px;line-height:1.72;color:rgba(255,255,255,.62)}
+  .deal__note a{color:#ffd166;text-decoration:underline;text-underline-offset:2px}
+
   /* ── 서비스 ───────────────────────────────────────────── */
   .services{display:grid;gap:14px}
   @media (min-width:700px){ .services{grid-template-columns:1fr 1fr} }
@@ -1417,6 +1479,7 @@
       </span>
     </a>
     <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#deal">오늘의 특가</a>
       <a href="#stock">판매</a>
       <a href="#service">서비스</a>
       <a href="#showroom">매장</a>
@@ -1471,6 +1534,22 @@
       </ul>
     </div>
   </div>
+
+  <!-- 오늘의 이벤트 · 특별 할인 (PRODUCTS 안에서 deal 값을 가진 차가 이 존에 나온다) -->
+  <section class="deal" id="deal">
+    <div class="wrap deal__in">
+      <div class="deal__head reveal">
+        <div>
+          <p class="eyebrow">Today&rsquo;s Deal</p>
+          <h2>오늘의 이벤트 · 특별 할인</h2>
+          <p class="deal__lead">매장에 한 대씩만 있는 차를 골라 <b>한정 특가</b>로 내놓았습니다. 사진과 가격을 확인하고 스마트스토어에서 바로 주문하거나 매장으로 전화해 사이즈를 상담하세요. 재고가 나가면 다음 모델로 바뀝니다.</p>
+        </div>
+        <p class="deal__tag"><span class="dot" aria-hidden="true"></span><span id="deal-count">오늘의 특가</span></p>
+      </div>
+      <div class="deals" id="deal-list"></div>
+      <p class="deal__note">표시 가격은 부가세 포함 · 매장 수령 기준입니다. 정가는 제조사 권장 소비자가 기준이며, 할인 수량은 모델별 1대입니다. 재고·사이즈는 수시로 바뀌므로 방문 전 <a href="tel:01075825079">010-7582-5079</a>로 확인해 주세요.</p>
+    </div>
+  </section>
 
   <!-- 판매 (브랜드 · 카테고리별 매장 보유 완성차) -->
   <section class="section" id="stock">
@@ -2284,6 +2363,7 @@
       /* ── Liv (여성 전용) ─────────────────────────────────────── */
       {
         brand: 'liv', cat: 'allround', flag: '25% 할인',
+        deal: { rate: '25%', was: '15,800,000', save: '3,950,000' },
         img: 'langma-sl0-2027.jpg',
         alt: '2027 리브 랑마 어드밴스 SL 0 공식 스튜디오 사진. 흰 배경에 퍼플·골드 그라데이션 카본 프레임과 CADEX Max 40 카본 휠, 스램 레드 AXS 구동계를 단 여성용 에어로 로드바이크를 옆에서 본 모습',
         name: '랑마 어드밴스 SL 0',
@@ -2313,6 +2393,7 @@
       },
       {
         brand: 'liv', cat: 'allround', flag: '25% 할인',
+        deal: { rate: '25%', was: '6,590,000', save: '1,647,500' },
         img: 'langma-pro1-2027.jpg',
         alt: '2027 리브 랑마 어드밴스 PRO 1 공식 스튜디오 사진. 흰 배경에 실버그레이 카본 프레임과 GIANT SLR 1 40 휠, 시마노 105 Di2 구동계를 단 여성용 올라운드 로드바이크를 옆에서 본 모습',
         name: '랑마 어드밴스 PRO 1',
@@ -2852,7 +2933,56 @@
       }
     });
 
+    /* 오늘의 이벤트 · 특별 할인 — PRODUCTS 안에서 deal 값을 가진 상품이 그대로 이 존에 나온다.
+       특가 모델을 바꾸려면 새 상품에 deal 을 달고, 빠지는 상품의 deal 줄을 지우면 된다. */
+    function dealCard(p) {
+      var b = brandById(p.brand);
+      var buy = '';
+      for (var i = 0; i < p.ctas.length; i++) if (p.ctas[i].style === 'primary') buy = p.ctas[i].href;
+      var meta = '';
+      for (var j = 0; j < p.chips.length; j++) {
+        if (j > 2) break;
+        meta += '<li>' + p.chips[j].t.replace('25% 특별 할인', '특별 할인') + '</li>';
+      }
+      return '<article class="dealcard">' +
+        '<figure class="dealcard__media">' +
+          '<span class="dealcard__off">' + p.deal.rate + '<small>OFF</small></span>' +
+          '<img src="' + p.img + '" width="1600" height="1200" alt="' + p.alt + '" loading="lazy" decoding="async">' +
+        '</figure>' +
+        '<div class="dealcard__body">' +
+          '<p class="dealcard__who">' + b.label + ' · 특별 할인</p>' +
+          '<h3 class="dealcard__name">' + p.name + '</h3>' +
+          '<p class="dealcard__en">' + p.en + '</p>' +
+          '<div class="dealcard__prices">' +
+            '<span class="dealcard__was">정가 ' + p.deal.was + '원</span>' +
+            '<span class="dealcard__now">' + p.price + '<span class="won">원</span></span>' +
+          '</div>' +
+          '<p class="dealcard__save">' + p.deal.rate + ' 할인 · ' + p.deal.save + '원 절약</p>' +
+          '<ul class="dealcard__meta">' + meta + '</ul>' +
+          '<div class="dealcard__cta">' +
+            (buy ? '<a class="btn btn--primary" href="' + buy + '" target="_blank" rel="noopener noreferrer">스마트스토어에서 구매</a>' : '') +
+            '<a class="btn btn--line" href="' + TEL_HREF + '">전화로 문의</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderDeals() {
+      var box = document.getElementById('deal-list');
+      if (!box) return;
+      var out = '', n = 0;
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        if (!PRODUCTS[i].deal) continue;
+        n++;
+        out += dealCard(PRODUCTS[i]);
+      }
+      box.innerHTML = out;
+      var tag = document.getElementById('deal-count');
+      if (tag) tag.textContent = n ? '한정 특가 ' + n + '대 · 수량 소진 시 종료' : '오늘의 특가 준비 중';
+    }
+
     render();
+    renderDeals();
   })();
 
   /* ── 등장 효과 ── */
