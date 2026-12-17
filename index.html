@@ -1037,8 +1037,8 @@
   body.news-open{overflow:hidden}
 
   .newsarticle{padding-bottom:30px}
-  .newsarticle__media{margin:0;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
-  .newsarticle__media img{width:100%;max-height:min(56vh,500px);object-fit:contain;padding:6px}
+  .newsarticle__media{margin:0;background:#fff;aspect-ratio:16/10;max-height:min(56vh,520px);overflow:hidden;border-bottom:1px solid var(--line)}
+  .newsarticle__media img{width:100%;height:100%;object-fit:contain;padding:6px}
   .newsarticle__in{padding:24px 20px 0}
   @media (min-width:720px){ .newsarticle__in{padding:30px 40px 0} }
   .newsarticle__meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-family:var(--font-num);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
