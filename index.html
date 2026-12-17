@@ -377,16 +377,17 @@
     border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
   }
   @media (min-width:880px){ .stock__item{grid-template-columns:1.04fr 1fr} }
+  /* 흰 배경 스튜디오 사진이 들어오므로 배경도 흰색으로 맞추고, 사진 테두리·그림자는 걷어냈다.
+     사진 흰색과 판 흰색이 이어지도록 패딩 없이 꽉 채우고, 본문과는 가는 선으로만 나눈다. */
   .stock__media{
-    position:relative;margin:0;padding:14px;
-    background:linear-gradient(160deg,#f2f7fc 0%,#e2eaf4 100%);
+    position:relative;margin:0;padding:0;
+    background:#fff;
     display:grid;place-items:center;
+    border-bottom:1px solid var(--line);
   }
-  @media (prefers-color-scheme:dark){ .stock__media{background:linear-gradient(160deg,#132235 0%,#0a1725 100%)} }
+  @media (min-width:880px){ .stock__media{border-bottom:0;border-right:1px solid var(--line)} }
   .stock__media img{
     width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;
-    border-radius:12px;box-shadow:0 14px 30px -22px rgba(9,30,53,.75);
-    outline:1px solid rgba(9,30,53,.07);outline-offset:-1px;
   }
   .stock__flag{
     position:absolute;left:14px;top:14px;z-index:2;
@@ -709,7 +710,7 @@
           <figure class="stock__media">
             <span class="stock__flag">2027 NEW</span>
             <img src="propel-advanced-pro-0-axs-2027.jpg" width="1600" height="1200"
-                 alt="2027 자이언트 프로펠 어드밴스 PRO 0 AXS 완성차. 검정 카본 프레임에 50mm 카본 휠이 달린 에어로 로드바이크가 매장 전시대에 서 있다"
+                 alt="2027 자이언트 프로펠 어드밴스 PRO 0 AXS 공식 스튜디오 사진. 흰 배경에 옵시디언 펄스 색 카본 프레임과 50mm 카본 휠을 단 에어로 로드바이크를 옆에서 본 모습"
                  loading="lazy" decoding="async">
           </figure>
           <div class="stock__body">
