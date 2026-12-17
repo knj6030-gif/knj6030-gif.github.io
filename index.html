@@ -100,6 +100,41 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "2027 자이언트 리볼트 어드밴스 2",
+  "alternateName": "2027 REVOLT ADVANCED 2",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 리볼트 어드밴스 2 카본 그래블 완성차. 시마노 GRX RX-610 2x12 구동계, 플립 칩 드롭아웃으로 휠베이스와 타이어 클리어런스(최대 53mm) 조절, 자이언트 Crosscut Grip 1 700x45c 튜브리스 타이어. M 사이즈 1대 보유, 매장 즉시 출고.",
+  "image": ["https://knj6030-gif.github.io/revolt-advanced-2-2027.jpg"],
+  "brand": { "@type": "Brand", "name": "GIANT" },
+  "category": "Gravel Bike",
+  "model": "REVOLT ADVANCED 2",
+  "size": "M",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://knj6030-gif.github.io/#stock",
+    "price": "2690000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "BikeStore",
+      "name": "고덕바이크",
+      "telephone": "+82-10-7582-5079",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "고덕여염6길 90",
+        "addressLocality": "평택시",
+        "addressRegion": "경기도",
+        "postalCode": "18018",
+        "addressCountry": "KR"
+      }
+    }
+  }
+}
+</script>
 <style>
   /* ── 토큰 ─────────────────────────────────────────────── */
   :root{
@@ -370,8 +405,96 @@
     letter-spacing:.18em;text-transform:uppercase;color:#a8c6ec;margin-bottom:2px;
   }
 
+  /* ── 판매: 브랜드 · 카테고리 분류 ──────────────────────── */
+  /* 선택한 브랜드에 따라 강조색만 바뀐다 (GIANT = 파랑, Liv = 보라) */
+  .shop{
+    --tone:#003da5;--tone-ink:#fff;--tone-text:#0b3fb5;
+    --tone-soft:rgba(0,61,165,.09);--tone-line:rgba(0,61,165,.32);
+  }
+  .shop[data-brand="liv"]{
+    --tone:#5b2d8e;--tone-ink:#fff;--tone-text:#5b2d8e;
+    --tone-soft:rgba(91,45,142,.09);--tone-line:rgba(91,45,142,.32);
+  }
+  @media (prefers-color-scheme:dark){
+    .shop{--tone:#2f6fe0;--tone-ink:#fff;--tone-text:#8fb8ff;--tone-soft:rgba(127,176,255,.13);--tone-line:rgba(127,176,255,.34)}
+    .shop[data-brand="liv"]{--tone:#7447b3;--tone-ink:#fff;--tone-text:#cbaaff;--tone-soft:rgba(203,170,255,.13);--tone-line:rgba(203,170,255,.34)}
+  }
+
+  .shop__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+  .brandswitch{
+    display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);
+    border:1px solid var(--line);border-radius:999px;
+  }
+  .brandswitch button{
+    appearance:none;cursor:pointer;border:0;background:transparent;color:var(--muted);
+    display:inline-flex;align-items:baseline;gap:7px;padding:9px 18px 10px;border-radius:999px;
+    font-family:var(--font-num);font-size:17px;font-weight:700;letter-spacing:.05em;line-height:1;
+    transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+  }
+  .brandswitch .bs-who{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0;opacity:.85}
+  .brandswitch button[data-brand="liv"] .bs-logo{font-style:italic}
+  .brandswitch button:hover{color:var(--ink-2)}
+  .brandswitch button[aria-pressed="true"]{
+    background:var(--surface);color:var(--tone-text);
+    box-shadow:0 1px 2px rgba(9,30,53,.08),0 8px 18px -14px rgba(9,30,53,.55);
+  }
+  @media (prefers-color-scheme:dark){ .brandswitch button[aria-pressed="true"]{box-shadow:0 1px 2px rgba(0,0,0,.55)} }
+  .shop__hint{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+
+  .cattabs{
+    display:flex;gap:8px;margin-top:16px;padding:2px 0 6px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .cattabs::-webkit-scrollbar{display:none}
+  .cattabs button{
+    flex:0 0 auto;appearance:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 16px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    font-size:14px;font-weight:700;line-height:1.2;letter-spacing:-.01em;
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .cattabs button:hover{border-color:var(--tone-line);color:var(--ink)}
+  .cattabs button .n{
+    font-family:var(--font-num);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--muted);
+  }
+  .cattabs button[aria-pressed="true"]{background:var(--tone);border-color:var(--tone);color:var(--tone-ink)}
+  .cattabs button[aria-pressed="true"] .n{color:var(--tone-ink);opacity:.85}
+
+  .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media (min-width:880px){ .catgrid{grid-template-columns:repeat(4,1fr);gap:12px} }
+  .cat{
+    position:relative;display:flex;flex-direction:column;text-align:left;
+    appearance:none;cursor:pointer;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:16px 15px 14px;color:inherit;
+    transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .cat::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tone);
+    transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+  }
+  .cat:hover{transform:translateY(-2px);border-color:var(--tone-line);box-shadow:var(--shadow)}
+  .cat:hover::before{transform:scaleX(1)}
+  .cat[aria-pressed="true"]{border-color:var(--tone);box-shadow:var(--shadow)}
+  .cat[aria-pressed="true"]::before{transform:scaleX(1)}
+  .cat__no{font-family:var(--font-num);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--tone-text)}
+  .cat__name{margin-top:6px;font-family:var(--font-display);font-weight:400;font-size:clamp(16px,3.2vw,19px);line-height:1.28;color:var(--ink)}
+  .cat__en{margin-top:4px;font-family:var(--font-num);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .cat__line{margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .cat__stat{margin-top:auto;display:flex;align-items:center;gap:6px;padding-top:12px;font-size:12px;font-weight:700;color:var(--tone-text)}
+  .cat__stat .dot{width:6px;height:6px;border-radius:50%;background:var(--tone);flex:0 0 auto}
+  .cat__stat.is-none{color:var(--muted)}
+  .cat__stat.is-none .dot{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+  @keyframes shopIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cat,.stock__item,.empty{animation:shopIn .32s cubic-bezier(.2,.7,.3,1)}
+  @media (prefers-reduced-motion: reduce){ .cat,.stock__item,.empty{animation:none} }
+
   /* ── 판매 상품 (매장 보유 완성차) ──────────────────────── */
   .stock{display:grid;gap:16px}
+  .shop__result{margin-top:18px}
   .stock__item{
     display:grid;background:var(--surface);border:1px solid var(--line);
     border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
@@ -424,6 +547,43 @@
   .stock__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .stock__cta .btn{flex:1 1 160px}
   .stock__note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+  /* ── 판매: 등록 준비 중인 라인업 안내 ──────────────────── */
+  .empty{
+    display:grid;overflow:hidden;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  }
+  @media (min-width:760px){ .empty{grid-template-columns:250px 1fr} }
+  .empty__aside{
+    position:relative;display:grid;place-items:center;gap:12px;padding:26px 22px;
+    background:linear-gradient(155deg,var(--tone-soft),rgba(255,255,255,0) 72%);
+    border-bottom:1px solid var(--line);color:var(--tone-text);
+  }
+  @media (min-width:760px){ .empty__aside{border-bottom:0;border-right:1px solid var(--line)} }
+  .empty__aside svg{width:78px;height:78px;opacity:.92}
+  .empty__badge{
+    font-family:var(--font-num);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--tone-text);background:var(--surface);border:1px solid var(--tone-line);
+    border-radius:999px;padding:5px 11px 6px;
+  }
+  .empty__body{padding:24px 22px 26px}
+  @media (min-width:880px){ .empty__body{padding:32px 34px 34px} }
+  .empty__kicker{font-family:var(--font-num);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .empty__title{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,4.6vw,29px);line-height:1.25;letter-spacing:-.01em;margin-top:8px;color:var(--ink);text-wrap:balance}
+  .empty__desc{margin-top:11px;font-size:14.5px;line-height:1.68;color:var(--muted)}
+  .empty__lines{display:grid;margin-top:16px;border-top:1px solid var(--line)}
+  .empty__lines li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-2)}
+  .empty__lines li .no{font-family:var(--font-num);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--tone-text)}
+  .empty__lines li b{font-weight:700}
+  .empty__lines li .tag{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);padding-left:8px;white-space:nowrap}
+  .empty__notice{
+    margin-top:18px;padding:13px 15px;border-radius:var(--r-sm);
+    background:var(--tone-soft);color:var(--ink-2);
+    font-size:13.5px;font-weight:600;line-height:1.6;
+  }
+  .empty__notice a{color:var(--tone-text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .empty__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .empty__cta .btn{flex:1 1 150px}
 
   /* ── 공식몰 패널 ──────────────────────────────────────── */
   .official{
@@ -696,60 +856,36 @@
     </div>
   </div>
 
-  <!-- 판매 상품 (매장 보유 완성차) -->
+  <!-- 판매 (브랜드 · 카테고리별 매장 보유 완성차) -->
   <section class="section" id="stock">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow eyebrow--dark">In Stock</p>
         <h2>매장에 있는 완성차</h2>
-        <p>지금 매장에 들어와 바로 출고할 수 있는 차만 올립니다. 실물을 직접 보고, 올라타 보고, 사이즈 상담까지 받고 정하세요.</p>
+        <p>GIANT과 Liv, 네 가지 라인업으로 나눠 봤습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업은 매장 재고로 안내해 드립니다.</p>
       </div>
 
-      <ul class="stock sec-body">
-        <li class="stock__item reveal">
-          <figure class="stock__media">
-            <span class="stock__flag">2027 NEW</span>
-            <img src="propel-advanced-pro-0-axs-2027.jpg" width="1600" height="1200"
-                 alt="2027 자이언트 프로펠 어드밴스 PRO 0 AXS 공식 스튜디오 사진. 흰 배경에 옵시디언 펄스 색 카본 프레임과 50mm 카본 휠을 단 에어로 로드바이크를 옆에서 본 모습"
-                 loading="lazy" decoding="async">
-          </figure>
-          <div class="stock__body">
-            <p class="stock__brand">GIANT · Aero Road</p>
-            <h3 class="stock__name">프로펠 어드밴스 PRO 0 AXS</h3>
-            <p class="stock__en">2027 PROPEL ADVANCED PRO 0 AXS</p>
-            <p class="stock__desc">바람을 가장 크게 줄인 자이언트의 에어로 로드. 스램 포스 AXS E1 전동 변속과 파워미터, 50mm 카본 휠이 기본으로 붙어 나오는 상급 사양입니다.</p>
-
-            <div class="stock__price">
-              <p class="stock__amount"><strong>8,490,000</strong><span class="won">원</span></p>
-              <p class="stock__vat">부가세 포함 · 매장 수령 기준</p>
-            </div>
-
-            <ul class="stock__chips">
-              <li class="is-key">S 사이즈 1대</li>
-              <li>매장 즉시 출고</li>
-              <li>기본 포지션 세팅</li>
-              <li>피팅 상담 가능</li>
-            </ul>
-
-            <dl class="stock__specs">
-              <div><dt>프레임</dt><dd>Advanced-grade Composite · 12x142mm thru-axle(1.0 thread pitch) · UDH 호환 · 디스크</dd></div>
-              <div><dt>구동계</dt><dd>스램 포스 AXS E1 (전동 무선 변속)</dd></div>
-              <div><dt>크랭크</dt><dd>스램 포스 AXS E1 35/48T · 파워미터</dd></div>
-              <div><dt>카세트</dt><dd>스램 라이벌 12단 · 10x33T</dd></div>
-              <div><dt>휠셋</dt><dd>GIANT SLR 0 50 카본 휠시스템</dd></div>
-              <div><dt>타이어</dt><dd>케이덱스 에어로 튜브리스 · 700x28c</dd></div>
-            </dl>
-
-            <!-- 네이버 스마트스토어에 이 상품이 올라가면, 아래 첫 버튼의 href와 문구만 바꾸면 됩니다. -->
-            <div class="stock__cta">
-              <a class="btn btn--primary" id="buy" href="https://smartstore.naver.com/leechungbike/products/13957233010" target="_blank" rel="noopener">스마트스토어에서 구매</a>
-              <a class="btn btn--line" href="https://place.map.kakao.com/1691863619" target="_blank" rel="noopener">매장에서 보기</a>
-            </div>
-            <p class="stock__note">매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다. 네이버 스마트스토어에서 바로 주문하거나, 매장에 전화·방문해 문의하실 수 있습니다.</p>
+      <div class="shop sec-body" id="shop" data-brand="giant">
+        <div class="shop__bar">
+          <div class="brandswitch" id="brand-switch" role="group" aria-label="브랜드 선택">
+            <button type="button" data-brand="giant" aria-pressed="true"><span class="bs-logo">GIANT</span><span class="bs-who">남성 · 공용</span></button>
+            <button type="button" data-brand="liv" aria-pressed="false"><span class="bs-logo">Liv</span><span class="bs-who">여성 전용</span></button>
           </div>
-        </li>
-      </ul>
-      <p class="note">보유 재고와 사이즈는 수시로 바뀝니다. 찾으시는 모델이 없으면 매장으로 문의해 주세요.</p>
+          <p class="shop__hint" id="shop-hint"></p>
+        </div>
+
+        <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 -->
+        <div class="cattabs" id="cat-tabs" role="group" aria-label="카테고리 필터"></div>
+
+        <!-- 네 가지 분류를 한눈에 보는 카드 (눌러서 바로 필터) -->
+        <div class="catgrid" id="cat-grid" role="group" aria-label="카테고리"></div>
+
+        <!-- 선택한 분류의 상품 / 온라인 등록 준비 중 안내 -->
+        <div class="stock shop__result" id="stock-list" aria-live="polite"></div>
+        <div id="stock-empty" aria-live="polite"></div>
+
+        <p class="note">보유 재고와 사이즈는 수시로 바뀝니다. 온라인에 없는 모델도 매장에 있을 수 있으니 010-7582-5079로 문의해 주세요.</p>
+      </div>
     </div>
   </section>
 
@@ -1211,6 +1347,298 @@
       ytp.className = 'yt__player reveal is-in no-embed';
     }
   }
+
+  /* ── 판매: 브랜드 · 카테고리 분류 ──────────────────────────
+     새 자전거를 추가할 때는 아래 PRODUCTS 배열에 한 덩어리만 넣으면 됩니다.
+       brand: 'giant' | 'liv'
+       cat  : 'aero' | 'allround' | 'endurance' | 'gravel'
+     브랜드 탭·카테고리 탭·개수 표시·준비 중 안내가 모두 자동으로 맞춰집니다. */
+  (function () {
+    var shopEl = document.getElementById('shop');
+    if (!shopEl) return;
+
+    var TEL_HREF = 'tel:01075825079';
+    var TEL_TEXT = '010-7582-5079';
+    var MAP = 'https://place.map.kakao.com/1691863619';
+
+    var BRANDS = [
+      { id: 'giant', label: 'GIANT' },
+      { id: 'liv', label: 'Liv' }
+    ];
+
+    var CATS = [
+      { id: 'aero', no: '01', name: '에어로 로드바이크', short: '에어로', en: 'Aero Road' },
+      { id: 'allround', no: '02', name: '올라운드', short: '올라운드', en: 'All-Round' },
+      { id: 'endurance', no: '03', name: '엔듀런스', short: '엔듀런스', en: 'Endurance' },
+      { id: 'gravel', no: '04', name: '그래블', short: '그래블', en: 'Gravel' }
+    ];
+
+    /* 카테고리별 대표 라인업 — 상품이 아직 없는 칸에 보여 줄 안내 */
+    var LINEUP = {
+      giant: {
+        aero: { model: '프로펠 (Propel) Advanced', short: '프로펠 Advanced', family: ['Propel Advanced SL', 'Propel Advanced Pro', 'Propel Advanced'], blurb: '바람을 가장 크게 줄인 에어로 로드. 고속 주행과 평지 코스에서 가장 빠른 선택입니다.' },
+        allround: { model: 'TCR Advanced', short: 'TCR Advanced', family: ['TCR Advanced SL', 'TCR Advanced Pro', 'TCR Advanced'], blurb: '가볍고 단단한 카본 프레임의 올라운드 로드. 오르막에서 힘을 실어 주는 레이스 지오메트리입니다.' },
+        endurance: { model: '디파이 (Defy) Advanced', short: '디파이 Advanced', family: ['Defy Advanced Pro', 'Defy Advanced'], blurb: 'D-Fuse 시트포스트와 여유 있는 타이어로 장거리 피로를 줄인 엔듀런스 로드입니다.' },
+        gravel: { model: '리볼트 (Revolt) Advanced', short: '리볼트 Advanced', family: ['Revolt Advanced Pro', 'Revolt Advanced'], blurb: '넓은 타이어 클리어런스와 플립 칩으로 포장·비포장을 함께 달리는 카본 그래블입니다.' }
+      },
+      liv: {
+        aero: { model: '엔비리브 (EnviLiv) Advanced', short: '엔비리브 Advanced', family: ['EnviLiv Advanced Pro', 'EnviLiv Advanced'], blurb: '여성 라이더의 체형에 맞춰 설계한 Liv의 에어로 로드입니다.' },
+        allround: { model: '랑마 (Langma) Advanced', short: '랑마 Advanced', family: ['Langma Advanced SL', 'Langma Advanced Pro', 'Langma Advanced'], blurb: '가볍게 오르는 Liv의 올라운드 로드. 오르막이 많은 코스에 맞춘 지오메트리입니다.' },
+        endurance: { model: '어베일 (Avail) Advanced', short: '어베일 Advanced', family: ['Avail Advanced Pro', 'Avail Advanced', 'Avail AR'], blurb: '편안한 자세로 장거리를 타는 Liv의 엔듀런스 로드입니다.' },
+        gravel: { model: '디보트 (Devote) Advanced', short: '디보트 Advanced', family: ['Devote Advanced Pro', 'Devote Advanced'], blurb: '어디로든 떠나는 Liv의 카본 그래블. 넓은 타이어와 안정적인 핸들링이 특징입니다.' }
+      }
+    };
+
+    /* 매장 보유 완성차 — 새 차는 여기에 추가 */
+    var PRODUCTS = [
+      {
+        brand: 'giant', cat: 'aero', flag: '2027 NEW',
+        img: 'propel-advanced-pro-0-axs-2027.jpg',
+        alt: '2027 자이언트 프로펠 어드밴스 PRO 0 AXS 공식 스튜디오 사진. 흰 배경에 옵시디언 펄스 색 카본 프레임과 50mm 카본 휠을 단 에어로 로드바이크를 옆에서 본 모습',
+        name: '프로펠 어드밴스 PRO 0 AXS',
+        en: '2027 PROPEL ADVANCED PRO 0 AXS',
+        desc: '바람을 가장 크게 줄인 자이언트의 에어로 로드. 스램 포스 AXS E1 전동 변속과 파워미터, 50mm 카본 휠이 기본으로 붙어 나오는 상급 사양입니다.',
+        price: '8,490,000',
+        vat: '부가세 포함 · 매장 수령 기준',
+        chips: [
+          { t: 'S 사이즈 1대', key: true },
+          { t: '매장 즉시 출고' },
+          { t: '기본 포지션 세팅' },
+          { t: '피팅 상담 가능' }
+        ],
+        specs: [
+          ['프레임', 'Advanced-grade Composite · 12x142mm thru-axle(1.0 thread pitch) · UDH 호환 · 디스크'],
+          ['구동계', '스램 포스 AXS E1 (전동 무선 변속)'],
+          ['크랭크', '스램 포스 AXS E1 35/48T · 파워미터'],
+          ['카세트', '스램 라이벌 12단 · 10x33T'],
+          ['휠셋', 'GIANT SLR 0 50 카본 휠시스템'],
+          ['타이어', '케이덱스 에어로 튜브리스 · 700x28c']
+        ],
+        ctas: [
+          { label: '스마트스토어에서 구매', href: 'https://smartstore.naver.com/leechungbike/products/13957233010', style: 'primary', id: 'buy' },
+          { label: '매장에서 보기', href: MAP, style: 'line' }
+        ],
+        note: '매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다. 네이버 스마트스토어에서 바로 주문하거나, 매장에 전화·방문해 문의하실 수 있습니다.'
+      },
+      {
+        brand: 'giant', cat: 'gravel', flag: '2027 NEW',
+        img: 'revolt-advanced-2-2027.jpg',
+        alt: '2027 자이언트 리볼트 어드밴스 2 공식 스튜디오 사진. 흰 배경에 검정 카본 프레임과 갈색 사이드월 그래블 타이어(700x45c), GRX 크랭크를 단 자전거를 옆에서 본 모습',
+        name: '리볼트 어드밴스 2',
+        en: '2027 REVOLT ADVANCED 2',
+        desc: '거친 도로와 그래블·더트까지 달리는 가벼운 카본 그래블 바이크. 플립 칩 드롭아웃으로 휠베이스와 타이어 클리어런스(최대 53mm)를 조절할 수 있습니다.',
+        price: '2,690,000',
+        vat: '부가세 포함 · 매장 수령 기준',
+        chips: [
+          { t: 'M 사이즈 1대', key: true },
+          { t: '매장 즉시 출고' },
+          { t: '기본 포지션 세팅' },
+          { t: '피팅 상담 가능' }
+        ],
+        specs: [
+          ['프레임', 'Advanced-grade composite · 12x142mm thru-axle · flip chip dropout · down tube storage'],
+          ['구동계', '시마노 GRX RX-610 (2x12) · RX-820'],
+          ['카세트', '시마노 CS-HG710 12단 11x36T'],
+          ['휠셋', '자이언트 P-X2 알로이'],
+          ['타이어', '자이언트 Crosscut Grip 1 · 700x45c · 튜브리스']
+        ],
+        ctas: [
+          { label: '전화로 구매 문의', href: TEL_HREF, style: 'primary', id: 'buy-revolt' },
+          { label: '매장에서 보기', href: MAP, style: 'line' }
+        ],
+        note: '스마트스토어 등록 전이라 지금은 전화로 재고와 예약을 받습니다. 매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다.'
+      }
+    ];
+
+    var state = { brand: 'giant', cat: 'all' };
+
+    function brandById(id) {
+      for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i].id === id) return BRANDS[i];
+      return BRANDS[0];
+    }
+    function catById(id) {
+      for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+      return null;
+    }
+    function countOf(brand, cat) {
+      var n = 0;
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        if (PRODUCTS[i].brand === brand && (cat === 'all' || PRODUCTS[i].cat === cat)) n++;
+      }
+      return n;
+    }
+
+    function productCard(p) {
+      var b = brandById(p.brand), c = catById(p.cat);
+      var chips = '';
+      for (var i = 0; i < p.chips.length; i++) {
+        chips += '<li' + (p.chips[i].key ? ' class="is-key"' : '') + '>' + p.chips[i].t + '</li>';
+      }
+      var specs = '';
+      for (var j = 0; j < p.specs.length; j++) {
+        specs += '<div><dt>' + p.specs[j][0] + '</dt><dd>' + p.specs[j][1] + '</dd></div>';
+      }
+      var ctas = '';
+      for (var k = 0; k < p.ctas.length; k++) {
+        var a = p.ctas[k];
+        var ext = a.href.indexOf('tel:') === 0 ? '' : ' target="_blank" rel="noopener"';
+        ctas += '<a class="btn ' + (a.style === 'primary' ? 'btn--primary' : 'btn--line') + '"' +
+                (a.id ? ' id="' + a.id + '"' : '') + ' href="' + a.href + '"' + ext + '>' + a.label + '</a>';
+      }
+      return '<article class="stock__item">' +
+        '<figure class="stock__media">' +
+          (p.flag ? '<span class="stock__flag">' + p.flag + '</span>' : '') +
+          '<img src="' + p.img + '" width="1600" height="1200" alt="' + p.alt + '" loading="lazy" decoding="async">' +
+        '</figure>' +
+        '<div class="stock__body">' +
+          '<p class="stock__brand">' + b.label + ' · ' + c.en + '</p>' +
+          '<h3 class="stock__name">' + p.name + '</h3>' +
+          '<p class="stock__en">' + p.en + '</p>' +
+          '<p class="stock__desc">' + p.desc + '</p>' +
+          '<div class="stock__price">' +
+            '<p class="stock__amount"><strong>' + p.price + '</strong><span class="won">원</span></p>' +
+            (p.vat ? '<p class="stock__vat">' + p.vat + '</p>' : '') +
+          '</div>' +
+          '<ul class="stock__chips">' + chips + '</ul>' +
+          '<dl class="stock__specs">' + specs + '</dl>' +
+          '<div class="stock__cta">' + ctas + '</div>' +
+          (p.note ? '<p class="stock__note">' + p.note + '</p>' : '') +
+        '</div>' +
+      '</article>';
+    }
+
+    function asideHTML(b) {
+      return '<div class="empty__aside">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="5.6" cy="16.4" r="3.4"/><circle cx="18.4" cy="16.4" r="3.4"/>' +
+          '<path d="M5.6 16.4 9.2 8.6h4.4l1.6 3.8"/><path d="M9.2 8.6h3.2M13.6 8.6h2.4"/>' +
+          '<path d="M11.8 8.6l-2.6 7.8"/><path d="M15.2 12.4l3.2 4"/>' +
+        '</svg>' +
+        '<span class="empty__badge">Coming soon</span>' +
+      '</div>';
+    }
+    function noticeHTML() {
+      return '<p class="empty__notice">현재 온라인 등록 준비 중입니다 · 매장 재고 및 예약 문의(<a href="' + TEL_HREF + '">' + TEL_TEXT + '</a>)</p>';
+    }
+    function ctaHTML() {
+      return '<div class="empty__cta">' +
+        '<a class="btn btn--primary" href="' + TEL_HREF + '">전화로 재고 문의</a>' +
+        '<a class="btn btn--line" href="' + MAP + '" target="_blank" rel="noopener">매장에서 보기</a>' +
+      '</div>';
+    }
+
+    function emptyHTML(brand, cat) {
+      var b = brandById(brand);
+      if (cat === 'all') {
+        var rows = '';
+        for (var i = 0; i < CATS.length; i++) {
+          var c = CATS[i], n = countOf(brand, c.id);
+          rows += '<li><span class="no">' + c.no + '</span><b>' + LINEUP[brand][c.id].short + '</b>' +
+                  '<span class="tag">' + (n ? n + '대 보유' : '준비 중') + '</span></li>';
+        }
+        return '<div class="empty">' + asideHTML(b) +
+          '<div class="empty__body">' +
+            '<p class="empty__kicker">' + b.label + ' · 전체 라인업</p>' +
+            '<h3 class="empty__title">' + b.label + ' 네 가지 라인업</h3>' +
+            '<p class="empty__desc">매장에는 시즌별로 들어오지만 아직 온라인에 올린 재고가 없습니다. 아래 라인업 중 찾으시는 모델을 전화로 문의하시면 입고와 예약을 도와드립니다.</p>' +
+            '<ul class="empty__lines">' + rows + '</ul>' +
+            noticeHTML() + ctaHTML() +
+          '</div>' +
+        '</div>';
+      }
+      var cc = catById(cat), l = LINEUP[brand][cat];
+      return '<div class="empty">' + asideHTML(b) +
+        '<div class="empty__body">' +
+          '<p class="empty__kicker">' + b.label + ' · ' + cc.short + '</p>' +
+          '<h3 class="empty__title">' + l.model + '</h3>' +
+          '<p class="empty__desc">' + l.blurb + '</p>' +
+          '<ul class="empty__lines"><li><span class="no">라인업</span><b>' + l.family.join(' · ') + '</b></li></ul>' +
+          noticeHTML() + ctaHTML() +
+        '</div>' +
+      '</div>';
+    }
+
+    function tabHTML(id, label, n) {
+      return '<button type="button" data-cat="' + id + '" aria-pressed="' + (state.cat === id ? 'true' : 'false') + '">' +
+             label + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }
+
+    function render() {
+      shopEl.setAttribute('data-brand', state.brand);
+
+      var bs = document.getElementById('brand-switch').getElementsByTagName('button');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-brand') === state.brand ? 'true' : 'false');
+      }
+
+      var total = countOf(state.brand, 'all');
+      var th = tabHTML('all', '전체', total);
+      for (var j = 0; j < CATS.length; j++) th += tabHTML(CATS[j].id, CATS[j].short, countOf(state.brand, CATS[j].id));
+      document.getElementById('cat-tabs').innerHTML = th;
+
+      var gh = '';
+      for (var k = 0; k < CATS.length; k++) {
+        var c = CATS[k], n = countOf(state.brand, c.id);
+        gh += '<button type="button" class="cat" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id ? 'true' : 'false') + '">' +
+                '<span class="cat__no">' + c.no + '</span>' +
+                '<span class="cat__name">' + c.name + '</span>' +
+                '<span class="cat__en">' + c.en + '</span>' +
+                '<span class="cat__line">' + LINEUP[state.brand][c.id].short + '</span>' +
+                '<span class="cat__stat' + (n ? '' : ' is-none') + '"><span class="dot"></span>' + (n ? n + '대 보유' : '준비 중') + '</span>' +
+              '</button>';
+      }
+      document.getElementById('cat-grid').innerHTML = gh;
+
+      var out = '', shown = 0;
+      for (var m = 0; m < PRODUCTS.length; m++) {
+        var p = PRODUCTS[m];
+        if (p.brand !== state.brand) continue;
+        if (state.cat !== 'all' && p.cat !== state.cat) continue;
+        out += productCard(p);
+        shown++;
+      }
+      document.getElementById('stock-list').innerHTML = out;
+      document.getElementById('stock-empty').innerHTML = shown ? '' : emptyHTML(state.brand, state.cat);
+
+      document.getElementById('shop-hint').textContent =
+        brandById(state.brand).label + ' · ' + (total ? '온라인 등록 ' + total + '대' : '온라인 등록 준비 중');
+    }
+
+    shopEl.addEventListener('click', function (e) {
+      var el = e.target;
+      var owner = '';
+      while (el && el !== shopEl) {
+        if (el.getAttribute) {
+          if (!owner) {
+            for (var p = el.parentNode; p; p = p.parentNode) {
+              if (p.id === 'cat-tabs' || p.id === 'cat-grid' || p.id === 'brand-switch') { owner = p.id; break; }
+              if (p === shopEl) break;
+            }
+          }
+          if (el.hasAttribute('data-brand') || el.hasAttribute('data-cat')) break;
+        }
+        el = el.parentNode;
+      }
+      if (!el || el === shopEl) return;
+
+      var brand = el.getAttribute('data-brand');
+      var cat = el.getAttribute('data-cat');
+      if (brand) state.brand = brand;
+      if (cat) state.cat = cat;
+      render();
+
+      /* 다시 그린 뒤 키보드 초점을 같은 자리에 되돌린다 */
+      if (owner) {
+        var sel = owner === 'brand-switch'
+          ? '#' + owner + ' button[data-brand="' + state.brand + '"]'
+          : '#' + owner + ' button[data-cat="' + state.cat + '"]';
+        var again = document.querySelector(sel);
+        if (again) again.focus();
+      }
+    });
+
+    render();
+  })();
 
   /* ── 등장 효과 ── */
   var items = document.querySelectorAll('.reveal');
