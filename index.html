@@ -970,11 +970,16 @@
     --tone:#475569;--tone-ink:#fff;--tone-text:#334155;
     --tone-soft:rgba(71,85,105,.09);--tone-line:rgba(71,85,105,.32);
   }
+  .shop[data-brand="cadex"]{
+    --tone:#1e2836;--tone-ink:#fff;--tone-text:#1e2836;
+    --tone-soft:rgba(30,40,54,.09);--tone-line:rgba(30,40,54,.32);
+  }
   @media (prefers-color-scheme:dark){
     .shop{--tone:#2f6fe0;--tone-ink:#fff;--tone-text:#8fb8ff;--tone-soft:rgba(127,176,255,.13);--tone-line:rgba(127,176,255,.34)}
     .shop[data-brand="liv"]{--tone:#7447b3;--tone-ink:#fff;--tone-text:#cbaaff;--tone-soft:rgba(203,170,255,.13);--tone-line:rgba(203,170,255,.34)}
     .shop[data-brand="kids"]{--tone:#f76707;--tone-ink:#fff;--tone-text:#fdba74;--tone-soft:rgba(247,103,7,.14);--tone-line:rgba(247,103,7,.36)}
     .shop[data-brand="gear"]{--tone:#64748b;--tone-ink:#fff;--tone-text:#cbd5e1;--tone-soft:rgba(148,163,184,.14);--tone-line:rgba(148,163,184,.36)}
+    .shop[data-brand="cadex"]{--tone:#9aa8ba;--tone-ink:#0b1220;--tone-text:#dbe3ee;--tone-soft:rgba(203,213,225,.13);--tone-line:rgba(203,213,225,.32)}
   }
 
   .shop__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
@@ -993,6 +998,12 @@
   .brandswitch button[data-brand="kids"] .bs-logo,
   .brandswitch button[data-brand="gear"] .bs-logo,
   .brandswitch button[data-brand="all"] .bs-logo{font-family:var(--font-body);font-size:15.5px;letter-spacing:-.01em}
+  /* 여섯 개가 되면서 한 줄에 들어가도록 기본 여백을 조금 줄인다 */
+  @media (min-width:901px){
+    .brandswitch button{padding:9px 15px 10px;font-size:16px;gap:6px}
+    .brandswitch .bs-who{font-size:10.5px}
+    .brandswitch button[data-brand="cadex"] .bs-logo{font-size:16px;letter-spacing:.09em}
+  }
   .brandswitch button:hover{color:var(--ink-2)}
   .brandswitch button[aria-pressed="true"]{
     background:var(--surface);color:var(--tone-text);
@@ -1004,19 +1015,24 @@
     .brandswitch button{padding:8px 12px 9px;font-size:15.5px;gap:5px}
     .brandswitch .bs-who{font-size:10px}
   }
-  /* 다섯 개로 늘어나면서 좁은 화면에서는 버튼 글자를 줄이고 간격을 줄인다 */
+  /* 태블릿(아이패드 세로·좁은 창)에서는 여섯 개를 3×2 격자로 가지런히 놓는다 */
   @media (max-width:900px) and (min-width:641px){
-    .brandswitch button{padding:9px 12px 10px;font-size:15.5px;gap:5px}
+    .brandswitch{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:680px;gap:4px;padding:5px;border-radius:20px}
+    .brandswitch button{justify-content:center;border-radius:13px;padding:9px 8px 10px;font-size:15.5px;gap:5px}
     .brandswitch .bs-who{font-size:10px}
+    .brandswitch button[data-brand="cadex"] .bs-logo{font-size:15.5px;letter-spacing:.08em}
   }
-  /* 분류가 다섯 개가 되면서 좁은 화면에서는 두 줄로 정렬하고, 전체는 맨 위에 한 줄을 다 쓴다 */
+  /* 휴대폰에서는 두 줄로 정렬하고, 전체는 맨 위에 한 줄을 다 쓴다.
+     용부품은 끝에서 한 줄을 다 써서 다섯 칸이 어중간하게 남지 않도록 한다 */
   @media (max-width:640px){
     .brandswitch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px;padding:4px;border-radius:20px}
     .brandswitch button{justify-content:center;border-radius:14px}
     .brandswitch button[data-brand="all"]{grid-column:1 / -1}
+    .brandswitch button[data-brand="gear"]{grid-column:1 / -1}
     .brandswitch button[data-brand="kids"] .bs-logo,
     .brandswitch button[data-brand="gear"] .bs-logo,
     .brandswitch button[data-brand="all"] .bs-logo{font-size:14.5px}
+    .brandswitch button[data-brand="cadex"] .bs-logo{font-size:15px;letter-spacing:.08em}
   }
   .shop__hint{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
 
@@ -1043,7 +1059,7 @@
 
   .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   @media (min-width:880px){ .catgrid{grid-template-columns:repeat(4,1fr);gap:12px} }
-  /* 아동용·용부품은 분류가 세 개라 좁은 화면에서는 한 줄에 하나씩 */
+  /* 아동용·용부품·CADEX는 분류가 세 개라 좁은 화면에서는 한 줄에 하나씩 */
   .catgrid--3{grid-template-columns:1fr}
   @media (min-width:880px){ .catgrid--3{grid-template-columns:repeat(3,1fr)} }
   /* GIANT는 하이브리드가 더해져 다섯 개 — 좁은 화면에서는 마지막 카드가 한 줄을 다 쓰고,
@@ -1462,7 +1478,7 @@
       <div class="sec-head reveal">
         <p class="eyebrow eyebrow--dark">In Stock</p>
         <h2>매장에 있는 자전거와 용품</h2>
-        <p>GIANT·Liv의 로드·그래블 라인업에 GIANT 하이브리드(롬·이스케이프), MTB(타론 29)와 아동용 자전거, 용부품을 더했습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업과 용품은 매장 재고로 안내해 드립니다. 위의 <b>전체</b>를 누르면 온라인에 올린 자전거 전부를 이름 가나다순으로 한 번에 보실 수 있습니다.</p>
+        <p>GIANT·Liv의 로드·그래블 라인업에 GIANT 하이브리드(롬·이스케이프), MTB(타론 29)와 아동용 자전거, 용부품과 CADEX 컴포넌트를 더했습니다. 지금 매장에서 바로 출고할 수 있는 차는 사진과 가격을 함께 올리고, 아직 온라인에 없는 라인업과 용품은 매장 재고로 안내해 드립니다. 아래 <b>전체</b>를 누르면 온라인에 올린 자전거 전부를 이름 가나다순으로 한 번에 보실 수 있습니다.</p>
       </div>
 
       <div class="shop sec-body" id="shop" data-brand="giant">
@@ -1471,6 +1487,7 @@
             <button type="button" data-brand="all" aria-pressed="false"><span class="bs-logo">전체</span><span class="bs-who">모든 자전거</span></button>
             <button type="button" data-brand="giant" aria-pressed="true"><span class="bs-logo">GIANT</span><span class="bs-who">남성 · 공용</span></button>
             <button type="button" data-brand="liv" aria-pressed="false"><span class="bs-logo">Liv</span><span class="bs-who">여성 전용</span></button>
+            <button type="button" data-brand="cadex" aria-pressed="false"><span class="bs-logo">CADEX</span><span class="bs-who">휠 · 컴포넌트</span></button>
             <button type="button" data-brand="kids" aria-pressed="false"><span class="bs-logo">아동용</span><span class="bs-who">키즈</span></button>
             <button type="button" data-brand="gear" aria-pressed="false"><span class="bs-logo">용부품</span><span class="bs-who">기어</span></button>
           </div>
@@ -1480,7 +1497,7 @@
         <!-- 카테고리 필터 탭: 전체 · 에어로 · 올라운드 · 엔듀런스 · 그래블 (GIANT는 + 하이브리드 · MTB) · 전체 모드에서는 숨김 -->
         <div class="cattabs" id="cat-tabs" role="group" aria-label="카테고리 필터"></div>
 
-        <!-- 분류 카드: GIANT는 여섯 가지(하이브리드·MTB 포함), Liv는 네 가지, 아동용·용부품은 각 세 가지 분류 (눌러서 바로 필터) -->
+        <!-- 분류 카드: GIANT는 여섯 가지(하이브리드·MTB 포함), Liv는 네 가지, 아동용·용부품·CADEX는 각 세 가지 분류 (눌러서 바로 필터) -->
         <div class="catgrid" id="cat-grid" role="group" aria-label="카테고리"></div>
 
         <!-- 선택한 분류의 상품 / 온라인 등록 준비 중 안내 -->
@@ -1957,9 +1974,10 @@
 
   /* ── 판매: 분류 · 카테고리별 매장 보유 완성차·용품 ────────
      새 자전거·용품을 추가할 때는 아래 PRODUCTS 배열에 한 덩어리만 넣으면 됩니다.
-       brand: 'giant' | 'liv' | 'kids' | 'gear'
+       brand: 'giant' | 'liv' | 'cadex' | 'kids' | 'gear'
        cat  : giant      → 'aero' | 'allround' | 'endurance' | 'gravel' | 'hybrid' | 'mtb'
               liv        → 'aero' | 'allround' | 'endurance' | 'gravel'
+              cadex      → 'wheels' | 'cockpit' | 'tires'
               kids      → 'balance' | 'kids16' | 'junior'
               gear      → 'apparel' | 'components' | 'accessory'
      분류 탭·카테고리 카드·개수 표시·준비 중 안내가 모두 자동으로 맞춰집니다. */
@@ -1975,12 +1993,20 @@
       { id: 'all', label: '전체' },
       { id: 'giant', label: 'GIANT' },
       { id: 'liv', label: 'Liv' },
+      { id: 'cadex', label: 'CADEX' },
       { id: 'kids', label: '아동용' },
       { id: 'gear', label: '용부품' }
     ];
 
-    /* '전체' 보기에 모으는 완성차 브랜드 — 용부품은 자전거가 아니라 제외한다 */
+    /* '전체' 보기에 모으는 완성차 브랜드 — 용부품·CADEX 컴포넌트는 자전거가 아니라 제외한다 */
     var BIKE_ONLY = { giant: 1, liv: 1, kids: 1 };
+
+    /* CADEX — 자이언트의 하이엔드 컴포넌트. 휠·콕핏·타이어 세 가지 분류 */
+    var CADEX_CATS = [
+      { id: 'wheels', no: '01', name: '휠시스템', short: '휠시스템', en: 'WheelSystems', line: 'Max · Ultra · 36 · 50 · AR 35', desc: '카본 림과 카본 스포크로 만든 CADEX 휠시스템입니다. 오르막에 강한 경량 36부터 에어로 50·65, 그래블·올로드 AR 35, MTB용 Max GXR까지 라이딩 성향에 맞춰 고르실 수 있습니다.' },
+      { id: 'cockpit', no: '02', name: '콕핏 · 안장', short: '콕핏 · 안장', en: 'Cockpit & Saddle', line: '핸들바 · 안장', desc: '일체형 카본 핸들바(Aero · Race · AR · GX)와 CADEX 카본 안장(Boost · AMP)입니다. 핸들 폭과 안장 폭을 라이더 체형에 맞춰 매장에서 피팅과 함께 골라 드립니다.' },
+      { id: 'tires', no: '03', name: '타이어 · 용품', short: '타이어 · 용품', en: 'Tires & Accessories', line: 'Race · AR · GX · GXR', desc: 'CADEX 레이스 튜브리스와 그래블·올로드 타이어, 그리고 튜브리스 셋업에 필요한 실런트·밸브 같은 용품을 함께 갖추고 있습니다.' }
+    ];
 
     /* 아동용 자전거 — 키와 연령에 맞춘 세 가지 분류 */
     var KIDS_CATS = [
@@ -1996,7 +2022,7 @@
       { id: 'accessory', no: '03', name: '라이트 · 자물쇠 · 펌프 · 액세서리', short: '액세서리', en: 'Accessories', line: 'GIANT · Liv', desc: '야간 주행용 라이트, 자물쇠, 펌프, 물통케이지와 소모품까지 라이딩에 필요한 액세서리를 매장에서 안내해 드립니다.' }
     ];
 
-    /* 아동용·용부품 안내 문구 */
+    /* 아동용·용부품·CADEX 안내 문구 */
     var INFO = {
       kids: {
         cats: KIDS_CATS,
@@ -2006,6 +2032,15 @@
         notice: '사이즈',
         cta: '전화로 재고 문의',
         unit: '대'
+      },
+      cadex: {
+        cats: CADEX_CATS,
+        kicker: 'CADEX · 휠 · 컴포넌트',
+        title: 'CADEX 카본 휠 · 콕핏 · 타이어',
+        desc: '자이언트의 하이엔드 컴포넌트 브랜드 CADEX입니다. 카본 휠시스템과 일체형 카본 핸들바, 카본 안장, 레이스 타이어를 취급하며, 지금 타는 자전거에 맞는 규격과 장착 가능 여부를 매장에서 함께 확인해 드립니다.',
+        notice: '장착',
+        cta: '전화로 상담',
+        unit: '종'
       },
       gear: {
         cats: GEAR_CATS,
@@ -2542,6 +2577,7 @@
     function catsFor(brand) {
       if (brand === 'all') return [];
       if (brand === 'kids') return KIDS_CATS;
+      if (brand === 'cadex') return CADEX_CATS;
       if (brand === 'gear') return GEAR_CATS;
       if (brand === 'giant') return GIANT_CATS;
       return CATS;
@@ -2653,7 +2689,7 @@
       var cc = catById(brand, cat);
       var lines = '';
       if (cc.fit) lines += '<li><span class="no">추천 연령</span><b>' + cc.fit + '</b></li>';
-      if (cc.line) lines += '<li><span class="no">' + (brand === 'gear' ? '브랜드' : '라인업') + '</span><b>' + cc.line + '</b></li>';
+      if (cc.line) lines += '<li><span class="no">' + ((brand === 'gear' || brand === 'cadex') ? '브랜드' : '라인업') + '</span><b>' + cc.line + '</b></li>';
       return '<div class="empty">' + asideHTML(b) +
         '<div class="empty__body">' +
           '<p class="empty__kicker">' + b.label + ' · ' + cc.short + '</p>' +
