@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://knj6030-gif.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,6 +17,10 @@
     <image:image>
       <image:loc>https://knj6030-gif.github.io/revolt-advanced-2-2027.jpg</image:loc>
       <image:title>2027 자이언트 리볼트 어드밴스 2 · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://knj6030-gif.github.io/fastroad-ar-advanced-2-2027.jpg</image:loc>
+      <image:title>2027 자이언트 패스트로드 AR 어드밴스 2 피트니스 (Ocean Twilight) · 고덕바이크 매장 보유</image:title>
     </image:image>
     <image:image>
       <image:loc>https://knj6030-gif.github.io/store-exterior.jpg</image:loc>

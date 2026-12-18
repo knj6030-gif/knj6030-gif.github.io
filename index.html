@@ -139,6 +139,41 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
+  "name": "2027 자이언트 패스트로드 AR 어드밴스 2",
+  "alternateName": "2027 GIANT FASTROAD AR ADVANCED 2",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 패스트로드 AR 어드밴스 2 카본 피트니스 자전거. Advanced-grade 카본 프레임·포크, 시마노 CUES U6000 1x10 구동계, Tektro HD-M3110 유압 디스크 브레이크, GIANT D-Fuse 싯포스트, Giant Gavia Fondo 2 700x32c 튜블리스 레디 타이어. 오션 트와일라이트(Ocean Twilight) S 사이즈 1대 보유, 매장 즉시 출고.",
+  "image": ["https://knj6030-gif.github.io/fastroad-ar-advanced-2-2027.jpg"],
+  "brand": { "@type": "Brand", "name": "GIANT" },
+  "category": "Hybrid Bike",
+  "model": "FASTROAD AR ADVANCED 2",
+  "size": "S",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://smartstore.naver.com/leechungbike/products/13959612046",
+    "price": "1510000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "BikeStore",
+      "name": "고덕바이크",
+      "telephone": "+82-10-7582-5079",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "고덕여염6길 90",
+        "addressLocality": "평택시",
+        "addressRegion": "경기도",
+        "postalCode": "18018",
+        "addressCountry": "KR"
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
   "name": "2027 자이언트 에이알엑스 26",
   "alternateName": "2027 ARX 26",
   "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 ARX 26 주니어 자전거. ALUXX-grade 알루미늄 프레임, 시마노 알투스 1x8 변속, 시마노 HG31 11x34 카세트, GIANT Kids 26인치 알로이 휠, Innova IB-3010 26x1.5 타이어. 옐로우·골드(Beeswax) 1대 보유, 매장 즉시 출고.",
@@ -2300,6 +2335,7 @@
     /* 스마트스토어 상품번호 — 등록이 끝나면 여기에 채우면 '구매' 버튼이 자동으로 붙습니다 */
     var SS_STORE = 'https://smartstore.naver.com/leechungbike';
     var SS_IDS = {
+      fastroad: '13959612046',
       roam2: '13957404194',
       escape2city: '13957585664',
       escape3: '13957585724',
@@ -2381,6 +2417,34 @@
         note: '네이버 스마트스토어에서 바로 주문하거나, 매장에 전화·방문해 문의하실 수 있습니다. 매장 방문 수령 시 기본 포지션 세팅과 피팅 상담을 함께 도와드립니다.'
       },
 
+      {
+        brand: 'giant', cat: 'hybrid', flag: '2027 NEW',
+        img: 'fastroad-ar-advanced-2-2027.jpg',
+        alt: '2027 자이언트 패스트로드 AR 어드밴스 2 공식 스튜디오 사진. 흰 배경에 오션 트와일라이트(짙은 남청색 메탈릭) 카본 프레임과 700x32c 타이어, 유압 디스크 브레이크를 단 플랫바 피트니스 자전거를 옆에서 본 모습',
+        name: '패스트로드 AR 어드밴스 2',
+        en: '2027 FASTROAD AR ADVANCED 2',
+        desc: '경량 카본 프레임셋에 편안한 플랫 핸들바를 얹은 자이언트의 피트니스 올로드. 알루미늄 모델보다 350g 가벼운 어드밴스드 등급 카본 프레임에 시마노 CUES 1x10 단일 변속과 유압 디스크 브레이크를 달아 출퇴근과 주말 장거리 라이딩을 한 대로 해결합니다. 40mm 타이어까지 대응하는 올로드 클리어런스로 자갈길도 부담이 적습니다.',
+        price: '1,510,000',
+        vat: '부가세 포함 · 매장 수령 기준',
+        chips: [
+          { t: 'S 사이즈 1대', key: true },
+          { t: '매장 즉시 출고' },
+          { t: '권장 신장 160~170cm' },
+          { t: '카본 프레임셋' }
+        ],
+        specs: [
+          ['프레임', 'Advanced-grade 카본 · 12x142mm thru-axle · 디스크'],
+          ['포크', 'Advanced-grade 카본 · 12x100mm thru-axle'],
+          ['구동계', '시마노 CUES U6000 1x10 (42T · 11-48T)'],
+          ['브레이크', 'Tektro HD-M3110 유압 디스크'],
+          ['타이어', '자이언트 Gavia Fondo 2 700x32c · 튜블리스 레디']
+        ],
+        ctas: buyCta('fastroad', 'buy-fastroad').concat([
+          { label: '전화로 문의', href: TEL_HREF, style: 'line' },
+          { label: '매장에서 보기', href: MAP, style: 'line' }
+        ]),
+        note: '매장 방문 수령 상품입니다. 키와 다리 길이에 맞춘 안장 높이·핸들 위치 상담을 함께 도와드립니다.'
+      },
       {
         brand: 'giant', cat: 'hybrid', flag: '2025',
         img: 'roam-2-asphalt-green-official.jpg',
