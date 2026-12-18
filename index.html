@@ -574,6 +574,41 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
+  "name": "2027 자이언트 에스케이프 디스크 1",
+  "alternateName": "2027 GIANT ESCAPE DISC 1",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 에스케이프 디스크 1 하이브리드 완성차. ALUXX 알루미늄 디스크 프레임에 Advanced-grade 카본 포크, 시마노 CUES U6000 1x10 구동계(11x48T), Tektro 유압 디스크 브레이크, 자이언트 S-X2 펑크프로텍트 700x38c 타이어. 프로스트 실버(Frost Silver) S 사이즈 1대 보유, 매장 즉시 출고.",
+  "image": ["https://knj6030-gif.github.io/escape-disc-1-2027.jpg"],
+  "brand": { "@type": "Brand", "name": "GIANT" },
+  "category": "Hybrid Bike",
+  "model": "ESCAPE DISC 1",
+  "size": "S",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://smartstore.naver.com/leechungbike/products/13959612372",
+    "price": "990000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "BikeStore",
+      "name": "고덕바이크",
+      "telephone": "+82-10-7582-5079",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "고덕여염6길 90",
+        "addressLocality": "평택시",
+        "addressRegion": "경기도",
+        "postalCode": "18018",
+        "addressCountry": "KR"
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
   "name": "2025 자이언트 에스케이프 시티 디스크 2",
   "alternateName": "2025 GIANT ESCAPE 2 CITY DISC",
   "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2025 에스케이프 시티 디스크 2 하이브리드 완성차. ALUXX 알루미늄 디스크 프레임, 시마노 CUES 18단(2x9) 구동계, Tektro 유압 디스크 브레이크, 700x38c 타이어, 리어랙·펜더·킥스탠드 기본 장착. 아스팔트 그린(Asphalt Green) S·M 사이즈 각 1대(2대) 보유, 매장 즉시 출고.",
@@ -2370,6 +2405,7 @@
     /* 스마트스토어 상품번호 — 등록이 끝나면 여기에 채우면 '구매' 버튼이 자동으로 붙습니다 */
     var SS_STORE = 'https://smartstore.naver.com/leechungbike';
     var SS_IDS = {
+      escapedisc1: '13959612372',
       fastroad: '13959612046',
       roam2: '13957404194',
       escape2city: '13957585664',
@@ -2592,6 +2628,34 @@
           { label: '매장에서 보기', href: MAP, style: 'line' }
         ]),
         note: '매장 방문 수령 상품입니다. 키에 맞는 안장 높이와 핸들 위치를 매장에서 맞춰 드립니다.'
+      },
+      {
+        brand: 'giant', cat: 'hybrid', flag: '2027 NEW',
+        img: 'escape-disc-1-2027.jpg',
+        alt: '2027 자이언트 에스케이프 디스크 1 공식 스튜디오 사진. 흰 배경에 프로스트 실버(청회색 메탈릭) 알루미늄 프레임과 카본 포크, 시마노 CUES 1x10 구동계, 유압 디스크 브레이크, 700x38c 타이어를 단 플랫바 하이브리드 자전거를 옆에서 본 모습',
+        name: '에스케이프 디스크 1',
+        en: '2027 ESCAPE DISC 1',
+        desc: '출퇴근과 통학, 주말 라이딩을 한 대로 해결하는 자이언트 대표 하이브리드. 가벼운 ALUXX 알루미늄 프레임에 카본 포크, 시마노 CUES U6000 1x10 구동계와 유압 디스크 브레이크를 달아 오르막과 미끄러진 노면 모두 편합니다. 펑크 방지 700x38c 타이어와 리어랙 장착 구멍으로 매일 타는 자전거로도 부담이 없습니다.',
+        price: '990,000',
+        vat: '부가세 포함 · 매장 수령 기준',
+        chips: [
+          { t: 'S 사이즈 1대', key: true },
+          { t: '매장 즉시 출고' },
+          { t: '권장 신장 160~170cm' },
+          { t: '시마노 CUES 1x10' }
+        ],
+        specs: [
+          ['프레임', 'ALUXX-grade 알루미늄 · 디스크'],
+          ['포크', 'Advanced-grade 카본 · OverDrive 스티어러 · 디스크'],
+          ['구동계', '시마노 CUES U6000 1x10 (42T · 11x48T)'],
+          ['브레이크', 'Tektro 유압 디스크 HD-R280 · 160mm'],
+          ['타이어', '자이언트 S-X2 펑크프로텍트 700x38c']
+        ],
+        ctas: buyCta('escapedisc1', 'buy-escapedisc1').concat([
+          { label: '전화로 문의', href: TEL_HREF, style: 'line' },
+          { label: '매장에서 보기', href: MAP, style: 'line' }
+        ]),
+        note: '매장 방문 수령 상품입니다. 안장 높이와 핸들 위치, 키에 맞는 사이즈를 매장에서 함께 맞춰 드립니다.'
       },
       {
         brand: 'giant', cat: 'mtb', flag: '2027 NEW',
