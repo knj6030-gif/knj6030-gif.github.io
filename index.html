@@ -1213,6 +1213,41 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "2027 자이언트 시크 2 (SEEK 2)",
+  "alternateName": "2027 GIANT SEEK 2",
+  "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크가 보유한 2027 자이언트 시크 2 유스 로드바이크 완성차. 키 130~150cm 어린 라이더를 위한 650B 로드바이크로, ALUXX-Grade 알루미늄 프레임과 Advanced-grade 카본 복합소재 포크, 마이크로시프트 e-shifting 전자식 1x10 구동계, 자이언트 MPH 유압 디스크 브레이크 160/140mm, 자이언트 ALP 디스크 650B 휠, 가비아 코스 0 튜블리스 650x28B 타이어. 어비스 블랙(Abyss Black) 원사이즈 1대 보유, 매장 즉시 출고. 소비자가 1,890,000원.",
+  "image": ["https://knj6030-gif.github.io/seek-2-2027.jpg"],
+  "brand": { "@type": "Brand", "name": "GIANT" },
+  "category": "Youth Road Bike",
+  "model": "SEEK 2",
+  "size": "One Size (130~150cm)",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://smartstore.naver.com/leechungbike/products/13959906568",
+    "price": "1890000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "BikeStore",
+      "name": "고덕바이크",
+      "telephone": "+82-10-7582-5079",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "고덕여염6길 90",
+        "addressLocality": "평택시",
+        "addressRegion": "경기도",
+        "postalCode": "18018",
+        "addressCountry": "KR"
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "[입고 안내] 2027 자이언트 리볼트 어드밴스 2 (REVOLT ADVANCED 2)",
   "description": "평택 고덕신도시 자이언트 공식 스토어 고덕바이크에 2027 리볼트 어드밴스 2 M 사이즈 1대가 입고되었습니다. 아스팔트와 비포장 임도·그래블을 함께 달리는 경량 카본 그래블 바이크로, 플립 칩 드롭아웃(최대 53mm 타이어 클리어런스)과 시마노 GRX RX-610 2x12단 구동계를 갖추었습니다. 소비자가 2,690,000원(부가세 포함).",
@@ -2760,7 +2795,7 @@
     var KIDS_CATS = [
       { id: 'balance', no: '01', name: '밸런스바이크', short: '밸런스바이크', en: 'Balance Bike', line: 'Pre', fit: '2~4세 · 페달 없이 균형부터', desc: '페달 없이 발로 땅을 밀며 균형 감각을 먼저 익히는 첫 자전거입니다. 안장 높이를 아이 키에 맞춰 조절할 수 있습니다.' },
       { id: 'kids16', no: '02', name: '16 · 20인치 키즈', short: '16·20인치', en: 'Kids 16" · 20"', line: 'ARX 20 · 타론 20 Lite', fit: '5~8세 무렵 · 보조바퀴에서 두 바퀴로', desc: '보조바퀴를 떼고 두 바퀴에 적응하는 단계의 라인업입니다. 아이가 발을 땅에 짚을 수 있는 낮은 프레임과 안장이 특징입니다.' },
-      { id: 'junior', no: '03', name: '24 · 26인치 주니어', short: '24·26인치 주니어', en: 'Junior 24" · 26"', line: 'ARX 26 · 타론 24 · 템트 24', fit: '8~12세 무렵 · 성인용에 가까운 주니어 사이즈', desc: '초등 고학년에서 중학생까지 타는 주니어 라인업입니다. 통학은 물론 가벼운 트레일까지 두루 탈 수 있는 알루미늄 프레임입니다.' }
+      { id: 'junior', no: '03', name: '24 · 26인치 주니어', short: '24·26인치 주니어', en: 'Junior 24" · 26"', line: 'ARX 26 · 타론 24 · 템트 24 · 시크 2', fit: '8~12세 무렵 · 성인용에 가까운 주니어 사이즈', desc: '초등 고학년에서 중학생까지 타는 주니어 라인업입니다. 통학은 물론 가벼운 트레일까지 두루 탈 수 있는 알루미늄 프레임입니다.' }
     ];
 
     /* 용부품(기어) — 헬멧·컴포넌트·액세서리 세 가지 분류 */
@@ -2861,7 +2896,8 @@
       talon20lite: '13957364898',
       arx20: '13957365020',
       scr2: '13959670056',
-      contend: '13959670625'
+      contend: '13959670625',
+      seek2: '13959906568'
     };
     function buyCta(key, id) {
       return SS_IDS[key]
@@ -3507,6 +3543,35 @@
       },
 
       /* ── 아동용 ───────────────────────────────────────────── */
+      {
+        brand: 'kids', cat: 'junior', flag: '2027 NEW',
+        img: 'seek-2-2027.jpg',
+        alt: '2027 자이언트 시크 2 공식 스튜디오 사진. 흰 배경에 블랙(Abyss Black) 프레임과 오렌지 포크, 드롭 핸들바와 650B 휠을 단 유스 로드바이크를 옆에서 본 모습',
+        name: '시크 2',
+        en: '2027 SEEK 2 · 유스 로드 650B · 신장 130~150cm',
+        desc: '키 130~150cm 어린 라이더를 위해 새로 설계한 자이언트의 유스 로드바이크입니다. 가느다란 ALUXX 알루미늄 프레임에 카본 포크와 650B 휠을 맞춰 어른용 로드바이크의 속도감과 컨트롤을 그대로 옮겼습니다. 핸들바 리치 62mm·드롭 100mm, 레버 리치를 줄인 주니어 전용 콕핏과 130mm 크랭크로 작은 손과 짧은 다리에도 편하게 잡히고, 마이크로시프트 e-shifting 전자식 10단이라 버튼만 눌러 기어를 바꿉니다. 유압 디스크 브레이크와 튜블리스 타이어, 아이 키에 맞춰 조절하는 신장 지표 싯포스트까지 기본입니다. 20~24인치 아동용 MTB와 달리 드롭바를 단 로드 타입입니다.',
+        price: '1,890,000',
+        vat: '부가세 포함 · 매장 수령 기준',
+        chips: [
+          { t: '유스 로드 650B 1대', key: true },
+          { t: '권장 신장 130~150cm' },
+          { t: '매장 즉시 출고' },
+          { t: '전자식 10단 변속' }
+        ],
+        specs: [
+          ['프레임', 'ALUXX-Grade 알루미늄 · 유스 전용 소구경 튜빙'],
+          ['포크', 'Advanced-grade 컴포짓 (카본)'],
+          ['구동계', '마이크로시프트 e-shifting 전자식 1x10 · SWORD 11x38 · 크랭크 30T 130mm'],
+          ['브레이크', '자이언트 MPH 유압 디스크 [F]160mm · [R]140mm'],
+          ['휠셋', '자이언트 ALP 디스크 650B 30mm · 12mm 스루액슬'],
+          ['타이어', '자이언트 가비아 코스 0 튜블리스 650x28B']
+        ],
+        ctas: buyCta('seek2', 'buy-seek2').concat([
+          { label: '전화로 문의', href: TEL_HREF, style: 'line' },
+          { label: '매장에서 보기', href: MAP, style: 'line' }
+        ]),
+        note: '매장 방문 수령 상품입니다. 아이 키에 맞는 안장 높이와 사이즈 상담을 함께 도와드립니다.'
+      },
       {
         brand: 'kids', cat: 'junior', flag: '2027 NEW',
         img: 'arx-26-2027.jpg',
