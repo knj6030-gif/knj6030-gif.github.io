@@ -157,6 +157,7 @@
     <image:image>
       <image:loc>https://godeokbike.kr/contend-sl-disc-1-2025.jpg</image:loc>
       <image:title>2025 자이언트 컨텐드 SL 디스크 1 알루미늄 로드바이크 (Asphalt Green) · 고덕바이크 매장 보유</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://godeokbike.kr/escape-1-disc-2024-snow-drift.jpg</image:loc>
       <image:title>2024 자이언트 에스케이프 1 디스크 하이브리드 (Snow Drift) · 고덕바이크 매장 보유</image:title>
@@ -208,7 +209,6 @@
     <image:image>
       <image:loc>https://godeokbike.kr/escape-3-disc-2022-metallic-blue.jpg</image:loc>
       <image:title>자이언트 에스케이프 3 디스크 하이브리드 (Metallic Blue) · 고덕바이크 매장 보유</image:title>
-    </image:image>
     </image:image>
   </url>
 </urlset>
