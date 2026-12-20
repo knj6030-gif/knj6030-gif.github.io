@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://knj6030-gif.github.io/sitemap.xml
+Sitemap: https://godeokbike.kr/sitemap.xml
