@@ -2638,12 +2638,12 @@
         <div>
           <p class="eyebrow">Today&rsquo;s Deal</p>
           <h2>오늘의 이벤트 · 특별 할인</h2>
-          <p class="deal__lead">매장에 한 대씩만 있는 차를 골라 <b>한정 특가</b>로 내놓았습니다. 사진과 가격을 확인하고 스마트스토어에서 바로 주문하거나 매장으로 전화해 사이즈를 상담하세요. 재고가 나가면 다음 모델로 바뀝니다.</p>
+          <p class="deal__lead">매장 재고 가운데 고른 차를 <b>한정 특가</b>로 내놓았습니다. 사진과 가격을 확인하고 스마트스토어에서 바로 주문하거나 매장으로 전화해 사이즈를 상담하세요. 재고가 나가면 다음 모델로 바뀝니다.</p>
         </div>
         <p class="deal__tag"><span class="dot" aria-hidden="true"></span><span id="deal-count">오늘의 특가</span></p>
       </div>
       <div class="deals" id="deal-list"></div>
-      <p class="deal__note">표시 가격은 부가세 포함 · 매장 수령 기준입니다. 정가는 제조사 권장 소비자가 기준이며, 할인 수량은 모델별 1대입니다. 재고·사이즈는 수시로 바뀌므로 방문 전 <a href="tel:01075825079">010-7582-5079</a>로 확인해 주세요.</p>
+      <p class="deal__note">표시 가격은 부가세 포함 · 매장 수령 기준입니다. 정가는 제조사 권장 소비자가 기준이며, 할인 수량은 모델별 한정 수량입니다. 재고·사이즈는 수시로 바뀌므로 방문 전 <a href="tel:01075825079">010-7582-5079</a>로 확인해 주세요.</p>
     </div>
   </section>
 
@@ -4930,7 +4930,7 @@
       var out = '', n = 0;
       for (var i = 0; i < PRODUCTS.length; i++) {
         if (!PRODUCTS[i].deal) continue;
-        n++;
+        n += (PRODUCTS[i].units || 1);
         out += dealCard(PRODUCTS[i]);
       }
       box.innerHTML = out;
