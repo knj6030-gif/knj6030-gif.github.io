@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://godeokbike.kr/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -209,6 +209,38 @@
     <image:image>
       <image:loc>https://godeokbike.kr/escape-3-disc-2022-metallic-blue.jpg</image:loc>
       <image:title>자이언트 에스케이프 3 디스크 하이브리드 (Metallic Blue) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-rove-1-2025.jpg</image:loc>
+      <image:title>2025 리브 로브 1 여성 그래블 (Tyrian Purple) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-tempt-0-2025.jpg</image:loc>
+      <image:title>2025 리브 템트 0 여성 MTB (Asphalt Green · 27.5인치) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-tempt-2-2022.jpg</image:loc>
+      <image:title>2022 리브 템트 2 여성 MTB (Ocean Wave · 29인치) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-escape-r3-w-2022.jpg</image:loc>
+      <image:title>2022 리브 에스케이프 R3 W 여성 시티 하이브리드 (Brown) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-thrive-advanced-1-2025.jpg</image:loc>
+      <image:title>2025 리브 트라이브 어드밴스 1 카본 피트니스 (Cordovan) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-alight-3-disc-2026-melon-soda.jpg</image:loc>
+      <image:title>2026 리브 얼라이트 3 디스크 여성용 하이브리드 (Melon Soda) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-langma-advanced-1-qom-2025.jpg</image:loc>
+      <image:title>2025 리브 랑마 어드밴스 1 QOM 여성 로드 (Mechanic Rose) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/liv-langma-advanced-pro-0-se-2025.jpg</image:loc>
+      <image:title>2025 리브 랑마 어드밴스 프로 0 SE 스페셜 에디션 (Uncia 마블 유니콘 화이트) · 고덕바이크 매장 보유</image:title>
     </image:image>
   </url>
 </urlset>
