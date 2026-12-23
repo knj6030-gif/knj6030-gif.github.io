@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://godeokbike.kr/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -289,6 +289,86 @@
     <image:image>
       <image:loc>https://godeokbike.kr/rival-tights-01-official.jpg</image:loc>
       <image:title>[50%할인] 자이언트 라이벌 긴바지 블랙 · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-warmth-olive-m-01.jpg</image:loc>
+      <image:title>자이언트 기모 저지 올리브그린·민트크림 M · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-cfp-iridescent-m-01.jpg</image:loc>
+      <image:title>자이언트 클래식 핏 플러스 긴팔 저지 아이리디센트 블랙 M · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-warmth-olive-s-01.jpg</image:loc>
+      <image:title>자이언트 기모 저지 올리브그린·민트크림 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-warmth-black-l-01.jpg</image:loc>
+      <image:title>자이언트 기모 저지 블랙 L · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-superlight-vest-s-01.jpg</image:loc>
+      <image:title>자이언트 수퍼라이트 방풍 조끼 블랙 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-cfp-powderpurple-xs-01.jpg</image:loc>
+      <image:title>리브 클래식 핏 플러스 긴팔 저지 파우더 퍼플 XS · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-warmth-mintcream-s-01.jpg</image:loc>
+      <image:title>리브 기모 저지 민트크림 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-warmthjacket-black-xs-01.jpg</image:loc>
+      <image:title>리브 방풍 써멀 사이클링 자켓 블랙 XS · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-warmth-olive-s-01.jpg</image:loc>
+      <image:title>리브 기모 저지 올리브그린·민트크림 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-cfbib-black-xs-01.jpg</image:loc>
+      <image:title>리브 클래식 핏 빕숏 블랙 XS · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-cfbib-grey-s-01.jpg</image:loc>
+      <image:title>리브 클래식 핏 빕숏 그레이 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-ez-lightgrey-xs-01.jpg</image:loc>
+      <image:title>리브 EZ 빕숏 라이트 그레이 XS · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-cfbib-navy-m-01.jpg</image:loc>
+      <image:title>리브 클래식 핏 빕숏 네이비 M · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-l-ez-charcoalgrey-s-01.jpg</image:loc>
+      <image:title>리브 EZ 빕숏 차콜 그레이 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-instinct-ltd-lava-l-01.jpg</image:loc>
+      <image:title>자이언트 TCR 인스팅트 빕 반바지 블랙·라바 레드 L · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-gabbro-black-xs-01.jpg</image:loc>
+      <image:title>자이언트 가브로 빕 반바지 블랙 XS/S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-cfbib-black-xl-01.jpg</image:loc>
+      <image:title>자이언트 클래식 핏 빕숏 블랙 XL · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-cfbib-navy-m-01.jpg</image:loc>
+      <image:title>자이언트 클래식 핏 빕숏 네이비 M · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-g-elevate-black-s-01.jpg</image:loc>
+      <image:title>자이언트 엘리베이트 리미티드 빕 반바지 블랙 S · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/apparel-c-dolmen-navy-xl-01.jpg</image:loc>
+      <image:title>치즈사이클링 돌멘 빕숏 2.0 네이비 XL · 고덕바이크 매장 보유</image:title>
     </image:image>
   </url>
 </urlset>
