@@ -6968,14 +6968,6 @@
   </div>
 </div>
 
-<!-- 양력설 휴무 안내 (한국 시간 2027-01-01까지 표시, 01-02부터 스크립트가 숨김) -->
-<div class="notice js-newyear" id="newyear-notice" role="note" aria-label="새해 휴무 안내">
-  <div class="wrap notice__in">
-    <span class="notice__tag">새해 휴무</span>
-    <p>1월 1일(금) 양력설 <b>하루 쉬어갑니다.</b> (1월 3일 일요일 14:00 오픈)</p>
-  </div>
-</div>
-
 <main id="main">
 
   <!-- 히어로 -->
@@ -7361,7 +7353,6 @@
       </div>
 
       <p class="hours-special js-xmas">12월 25일(성탄절)은 <b>오후 2:00 ~ 7:00</b> 정상 영업합니다.</p>
-      <p class="hours-special js-newyear">1월 1일(금) 양력설은 <b>하루 쉬어갑니다.</b> 1월 2일(토)은 정기휴무, 1월 3일(일) 14:00에 다시 문을 엽니다.</p>
 
       <div class="hours-grid sec-body">
         <table class="hours-table reveal">
@@ -7471,11 +7462,8 @@
   /* ── 영업 상태 (하절기 3~10월 20:00 마감 / 동절기 11~2월 19:00 마감) ── */
   var OPEN_MIN  = { 0: 840, 1: 600, 2: 600, 3: 600, 4: 600, 5: 600, 6: null }; // 일 14:00, 평일 10:00, 토 휴무
   var DAY_NAME  = ['일', '월', '화', '수', '목', '금', '토'];
-  /* 특별 영업일 (한국 시간 날짜별): 2026-12-25 성탄절 14:00–19:00, 2027-01-01 양력설 휴무 */
-  var SPECIAL   = {
-    '2026-12-25': { open: 840, close: 1140, name: '성탄절' },
-    '2027-01-01': { open: null, close: null, closed: true, name: '양력설' }
-  };
+  /* 특별 영업일 (한국 시간 날짜별): 2026-12-25 성탄절 14:00–19:00 */
+  var SPECIAL   = { '2026-12-25': { open: 840, close: 1140, name: '성탄절' } };
 
   function closeMin(m) { return (m >= 3 && m <= 10) ? 1200 : 1140; } // 20:00 / 19:00
   function seasonName(m) { return (m >= 3 && m <= 10) ? '하절기' : '동절기'; }
@@ -7543,13 +7531,9 @@
     if (note) {
       var tm = kstDate(1);
       var spTm = SPECIAL[tm.key];
-      var tomorrow = spTm ? (spTm.open === null ? ' 내일(' + spTm.name + ')은 휴무입니다.' : ' 내일(' + spTm.name + ')은 ' + hhmm(spTm.open) + ' – ' + hhmm(spTm.close) + ' 영업합니다.') : '';
+      var tomorrow = spTm ? ' 내일(' + spTm.name + ')은 ' + hhmm(spTm.open) + ' – ' + hhmm(spTm.close) + ' 영업합니다.' : '';
       if (sp) {
-        if (open === null) {
-          note.textContent = '오늘은 ' + sp.name + ' 휴무일입니다.' + (n1 ? ' ' + n1.when + ' ' + n1.time + '에 문을 엽니다.' : '');
-        } else {
-          note.textContent = '오늘은 ' + sp.name + ' 특별 영업으로 ' + hhmm(open) + ' – ' + hhmm(close) + ' 영업합니다.' + tomorrow;
-        }
+        note.textContent = '오늘은 ' + sp.name + ' 특별 영업으로 ' + hhmm(open) + ' – ' + hhmm(close) + ' 영업합니다.' + tomorrow;
       } else if (open === null) {
         var n3 = nextOpening();
         note.textContent = '오늘은 휴무일입니다.' + (n3 ? ' ' + n3.when + ' ' + n3.time + '에 문을 엽니다.' : '') + tomorrow;
@@ -7573,12 +7557,6 @@
   if (kstDate(0).key > '2026-12-25') {
     var xmasEls = document.querySelectorAll('.js-xmas');
     for (var xi = 0; xi < xmasEls.length; xi++) xmasEls[xi].hidden = true;
-  }
-
-  /* ── 양력설 안내: 한국 시간 2027-01-01까지 표시, 01-02부터 자동 숨김 ── */
-  if (kstDate(0).key > '2027-01-01') {
-    var nyEls = document.querySelectorAll('.js-newyear');
-    for (var nyi = 0; nyi < nyEls.length; nyi++) nyEls[nyi].hidden = true;
   }
 
   renderStatus();
