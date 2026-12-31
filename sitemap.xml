@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://godeokbike.kr/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -373,6 +373,18 @@
     <image:image>
       <image:loc>https://godeokbike.kr/.assets/apparel-g-ez-charcoalgrey-m-01.jpg</image:loc>
       <image:title>자이언트 EZ 빕숏 차콜 그레이 M · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/bag-h2pro-saddle-bag-l-01.jpg</image:loc>
+      <image:title>H2PRO 안장 가방 L (17L) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/bag-city-pannier-20l-01.jpg</image:loc>
+      <image:title>시티 패니어 가방 (20L) · 고덕바이크 매장 보유</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://godeokbike.kr/.assets/component-powerpro-ultegra-r8100-01.jpg</image:loc>
+      <image:title>파워프로 울테그라 R8100 듀얼 파워미터 (50×34 · 170mm) · 고덕바이크 매장 보유</image:title>
     </image:image>
   </url>
 </urlset>
