@@ -3280,18 +3280,26 @@
     background:var(--navy);color:#fff;
     display:flex;flex-direction:column;
   }
-  .hero__media{
-    position:relative;margin:0;min-height:270px;height:46vh;max-height:520px;
-    background:#ffffff;display:flex;align-items:center;justify-content:center;
-    padding:18px 14px;
+  .hero__body{position:relative;padding:34px 0 40px}
+  /* 히어로 안쪽은 순서를 order로 정한다(좁은 화면: 제목 → 매장 사진 → 설명) */
+  .hero__body .wrap{position:relative;z-index:2;display:flex;flex-direction:column}
+  .hero__body .wrap > .eyebrow{order:1}
+  .hero__body .wrap > h1{order:2}
+  .hero__shot{order:3;margin:22px 0 0}
+  .hero__shot img{
+    display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:45% 48%;
+    border-radius:16px;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 16px 34px rgba(0,0,0,.30);
+    background:#0f2c4c;
   }
-  .hero__media img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
-  .hero__media::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(10,37,64,0) 58%,rgba(10,37,64,.05) 80%,#0a2540 100%);
+  .hero__shot figcaption{
+    margin-top:10px;text-align:center;font-size:12.5px;line-height:1.5;
+    color:#8fb2dc;letter-spacing:.02em;
   }
-  .hero__body{position:relative;padding:8px 0 40px}
-  .hero__body .wrap{position:relative;z-index:2}
+  .hero__body .wrap > .hero__sub{order:4}
+  .hero__body .wrap > .live{order:5;align-self:flex-start}
+  .hero__body .wrap > .hero__cta{order:6}
+  .hero__body .wrap > .hero__facts{order:7}
   .eyebrow{
     display:flex;align-items:center;gap:9px;
     font-family:var(--font-num);font-size:13px;font-weight:600;
@@ -3342,16 +3350,24 @@
     .hero__facts li:first-child{grid-column:1 / -1}
   }
   @media (min-width:900px){
-    .hero{display:grid;grid-template-columns:1.02fr 1.18fr;align-items:stretch;min-height:min(78vh,660px)}
-    .hero__media{order:2;height:auto;max-height:none;min-height:0;padding:44px 40px}
-    .hero__media img{object-position:50% 50%}
-    .hero__media::after{
-      background:linear-gradient(180deg,rgba(10,37,64,0) 74%,rgba(10,37,64,.04) 92%,rgba(10,37,64,.10) 100%);
+    /* 넓은 화면: 왼쪽 글 / 오른쪽 매장 사진 두 칸, 아래에 주소·영업시간 전체 폭 */
+    .hero__body{display:flex;align-items:center;padding:64px 0 46px}
+    .hero__body .wrap{
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+      column-gap:46px;align-items:center;
     }
-    .hero__body{order:1;display:flex;align-items:center;padding:64px 0 68px}
-    .hero__sub{font-size:16.5px}
+    .hero__body .wrap > .eyebrow{grid-column:1;grid-row:1}
+    .hero__body .wrap > h1{grid-column:1;grid-row:2}
+    .hero__body .wrap > .hero__sub{grid-column:1;grid-row:3}
+    .hero__body .wrap > .live{grid-column:1;grid-row:4}
+    .hero__body .wrap > .hero__cta{grid-column:1;grid-row:5}
+    .hero__body .wrap > .hero__shot{grid-column:2;grid-row:1 / 6;margin:0;align-self:center}
+    .hero__body .wrap > .hero__facts{grid-column:1 / -1;grid-row:6;margin-top:34px}
+    .hero__shot img{border-radius:18px}
+    .hero__shot figcaption{text-align:left;margin-top:12px}
+    .hero__sub{font-size:16.5px;max-width:34ch}
     .hero__cta .btn{flex:0 0 auto}
-    .hero__facts{grid-template-columns:1fr;gap:10px}
+    .hero__facts{grid-template-columns:1.15fr 1fr 1fr;gap:16px 28px}
     .hero__facts li:first-child{grid-column:auto}
   }
 
@@ -4049,7 +4065,7 @@
   @media (prefers-reduced-motion: reduce){ .js .reveal{opacity:1;transform:none} }
 
   @media print{
-    .topbar,.hero__media,.official__wheel,.links,.review,.yt__player,.yt__play{display:none}
+    .topbar,.hero__shot,.official__wheel,.links,.review,.yt__player,.yt__play{display:none}
     body{background:#fff;color:#000}
   }
 </style>
@@ -7199,13 +7215,14 @@
 
   <!-- 히어로 -->
   <section class="hero">
-    <figure class="hero__media">
-      <img src="propel-sl0-2027.jpg" width="1600" height="1200" alt="2027 자이언트 프로펠 어드밴스 SL 0 Red (Superspeed Blue)" fetchpriority="high">
-    </figure>
     <div class="hero__body">
       <div class="wrap">
         <p class="eyebrow">GIANT · LIV · CADEX Official Store</p>
         <h1>고덕바이크</h1>
+        <figure class="hero__shot">
+          <img src="storefront-exterior.jpg" width="1600" height="1200" alt="고덕바이크 매장 정면. 유리 전면과 GIANT 간판, 쇼룸 안에 진열된 자전거" fetchpriority="high">
+          <figcaption>평택 고덕신도시 매장 정면 · 1층 101호</figcaption>
+        </figure>
         <p class="hero__sub">평택 고덕신도시의 자이언트 공식 스토어.<br>자전거 선택부터 정비, 피팅까지 매장에서 직접 봐 드립니다.</p>
         <p class="live" id="live" aria-live="polite">
           <span class="live__dot" aria-hidden="true"></span>
